@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Check, Mail, MessageCircle, Phone, Plus } from 'lucide-react'
+import { Check, Github, Linkedin, Mail, MessageCircle, Phone, Plus } from 'lucide-react'
 import { Button, Mark, SectionHeading } from './ui'
 import { contact, faqs, services, steps } from '../content'
 
@@ -186,16 +186,22 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 text-[14px] text-muted">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="grid h-8 w-8 -rotate-6 place-items-center rounded-lg border-2 border-line bg-primary font-display text-[13px] font-extrabold text-ink">O</span>
-          <span className="font-display font-bold text-base-content">Olamilekan</span>
+          <span className="font-display font-bold text-base-content">{contact.name}</span>
           <span>Web developer in {contact.city}</span>
         </div>
-        <nav className="flex flex-wrap gap-6 font-semibold">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3 font-semibold">
           <a href="#work" className="hover:text-base-content hover:underline">Work</a>
+          <a href="#about" className="hover:text-base-content hover:underline">About</a>
           <a href="#services" className="hover:text-base-content hover:underline">Pricing</a>
-          <a href="#faq" className="hover:text-base-content hover:underline">FAQ</a>
           <a href="#contact" className="hover:text-base-content hover:underline">Contact</a>
+          <a href={contact.github} className="inline-flex items-center gap-1.5 hover:text-base-content hover:underline">
+            <Github className="h-4 w-4" /> GitHub
+          </a>
+          <a href={contact.linkedin} className="inline-flex items-center gap-1.5 hover:text-base-content hover:underline">
+            <Linkedin className="h-4 w-4" /> LinkedIn
+          </a>
         </nav>
-        <p>© 2026 Olamilekan</p>
+        <p>© 2026 {contact.name}</p>
       </div>
     </footer>
   )

@@ -3,13 +3,39 @@
 // work and pricing. Leave a field out rather than fill it with a guess.
 
 export const contact = {
-  name: 'Olamilekan',
+  name: 'Olamilekan Ajose',
+  shortName: 'Olamilekan',
   phoneDisplay: '(431) 335-7253',
   phoneHref: '+14313357253',
-  // TODO: swap for an address on your own domain once it is set up.
-  email: 'calculus6073@gmail.com',
-  city: 'Winnipeg, Manitoba',
+  email: 'Olamilekan6073@gmail.com',
+  city: 'Winnipeg, MB',
+  github: 'https://github.com/oajose6073',
+  linkedin: 'https://www.linkedin.com/in/olamilekan-ajose-872a47208',
 }
+
+export const education = [
+  { title: 'Application Development and Delivery Diploma', school: 'RRC Polytech', when: 'graduating May 2027' },
+  { title: 'Trades Certificate in Electrical Applications', school: 'MITT', when: '' },
+]
+
+export const credentials = [
+  {
+    title: 'Trained in the trades',
+    body: 'Trades Certificate in Electrical Applications, MITT. I trained in a trade before I wrote code.',
+  },
+  {
+    title: 'Full-stack developer',
+    body: 'React, Next.js, TypeScript, Node.js, Supabase, Postgres, AWS. Studying Application Development at RRC Polytech.',
+  },
+  {
+    title: 'Shipped for real clients',
+    body: 'GracePlace Winnipeg, GracePlace Words and RG Prado Appliance Service, all live and in use.',
+  },
+  {
+    title: 'I found my first client with my own tool',
+    body: 'Prospect Finder, a Python tool using the Google Places API that found 126 Winnipeg businesses without a website. One became RG Prado.',
+  },
+]
 
 export const trades = [
   'Electricians', 'Plumbers', 'Painters', 'Renovators', 'Cleaners', 'Towing',
@@ -19,8 +45,10 @@ export const trades = [
 export type Project = {
   name: string
   kind: string
+  badge?: string
   summary: string
   features: string[]
+  stack: string[]
   url?: string
   urlLabel?: string
   note?: string
@@ -31,25 +59,29 @@ export const projects: Project[] = [
     name: 'GracePlace Winnipeg',
     kind: 'Church website',
     summary:
-      'A warm, welcoming site for a Winnipeg church, built so a first-time visitor can find a service time, ask a question or get a ride in a couple of taps.',
-    features: ['Sermons', 'Ride requests', 'Ask a question form', 'Online giving', 'Light and dark mode'],
+      'A multi-page church website with a slideshow home page, a ride request form, a giving page, and sermons pulled in with the YouTube Data API.',
+    features: ['Slideshow home page', 'Ride request form', 'Giving page', 'Sermons from YouTube', 'Ask a question form', 'Light and dark mode'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Actions', 'YouTube Data API'],
     url: 'https://graceplacewpg.ca/',
     urlLabel: 'graceplacewpg.ca',
   },
   {
     name: 'GracePlace Words',
-    kind: 'Private members app',
+    kind: 'Members-only app',
     summary:
-      'An invite-only web app the church uses to capture words shared in meetings, send them through a pastor review, and search the approved archive.',
+      "A members-only app that records and transcribes words shared at the church's hybrid meetings, with pastoral review before anything is published.",
     features: ['Google and email sign-in', 'Editor and pastor roles', 'Review queue', 'Search by name and date'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Postgres RLS', 'OpenAI', 'ffmpeg', 'Resend', 'Vercel'],
     note: 'Invite only. The preview here is an illustration, not a screenshot.',
   },
   {
     name: 'RG Prado Appliance Service',
     kind: 'Business website',
+    badge: 'My first client',
     summary:
-      'A site for a Winnipeg appliance repair business that has served residential and commercial customers since 2010.',
-    features: ['Mobile first', 'Tap to call', 'Services and contact'],
+      'A lead-generating site for a Winnipeg appliance repair business, with an interactive SVG stove-dial diagnostic, a photo slideshow and a lead form.',
+    features: ['Stove-dial diagnostic', 'Photo slideshow', 'Lead form'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'SVG', 'Formspree', 'GitHub Pages'],
     url: 'https://rgpradoappliance.ca/',
     urlLabel: 'rgpradoappliance.ca',
   },

@@ -5,6 +5,7 @@ import ThemeToggle from './ThemeToggle'
 
 const links = [
   { href: '#work', label: 'Work' },
+  { href: '#about', label: 'About' },
   { href: '#why', label: 'Why me' },
   { href: '#services', label: 'Services' },
   { href: '#faq', label: 'FAQ' },
@@ -28,11 +29,11 @@ export default function Nav() {
           scrolled ? 'border-line bg-base-100/90 shadow-hard-sm backdrop-blur-md' : 'border-transparent bg-transparent'
         }`}
       >
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Olamilekan, home">
+        <a href="#top" className="flex items-center gap-2.5" aria-label={`${contact.shortName}, home`}>
           <span className="grid h-9 w-9 -rotate-6 place-items-center rounded-xl border-2 border-line bg-primary font-display text-[15px] font-extrabold text-ink">
             O
           </span>
-          <span className="font-display text-[16px] font-bold tracking-tight">Olamilekan</span>
+          <span className="font-display text-[16px] font-bold tracking-tight">{contact.shortName}</span>
         </a>
 
         <ul className="hidden items-center gap-7 text-[14.5px] font-semibold md:flex">

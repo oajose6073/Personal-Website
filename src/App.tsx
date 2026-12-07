@@ -3,6 +3,7 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Work from './components/Work'
 import Why from './components/Why'
+import About from './components/About'
 import { Contact, Faq, Footer, Process, Services } from './components/Sections'
 import { contact } from './content'
 
@@ -20,6 +21,7 @@ export default function App() {
         <main>
           <Hero />
           <Work />
+          <About />
           <Why />
           <Process />
           <Services />
