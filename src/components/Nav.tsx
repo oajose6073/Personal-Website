@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { contact } from '../content'
+import ThemeToggle from './ThemeToggle'
 
 const links = [
   { href: '#work', label: 'Work' },
@@ -45,6 +46,7 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2.5">
+          <ThemeToggle className="hidden sm:block" />
           <a
             href={`sms:${contact.phoneHref}`}
             className="btn hidden h-10 min-h-10 rounded-full border-2 border-line bg-neutral px-5 text-[14px] font-bold text-neutral-content hover:border-line hover:bg-neutral sm:inline-flex"
@@ -70,6 +72,10 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
+          <div className="mt-1 flex items-center justify-between rounded-xl px-4 py-3">
+            <span className="text-[16px] font-semibold">Dark mode</span>
+            <ThemeToggle />
+          </div>
           <a
             href={`sms:${contact.phoneHref}`}
             className="mt-2 block rounded-xl border-2 border-line bg-primary px-4 py-3 text-center font-bold text-ink"
