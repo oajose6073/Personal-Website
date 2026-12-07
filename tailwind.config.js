@@ -76,6 +76,7 @@ export default {
           '--c-muted': '77 70 63',
           '--c-line': '21 17 14',
           '--c-shadow': '21 17 14',
+          '--blob-o': '1',
         },
       },
       {
@@ -91,6 +92,7 @@ export default {
           '--c-muted': '201 192 220',
           '--c-line': '255 244 228',
           '--c-shadow': '255 46 126',
+          '--blob-o': '0.4',
         },
       },
     ],

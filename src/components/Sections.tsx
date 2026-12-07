@@ -142,8 +142,8 @@ export function Contact() {
   return (
     <section id="contact" className="gutter scroll-mt-24 py-20 md:py-24">
       <div className="brut relative mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-secondary px-6 py-16 text-center text-ink sm:px-12 md:py-24">
-        <div aria-hidden className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full border-2 border-ink bg-sun" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-20 -right-10 h-64 w-64 rounded-full border-2 border-ink bg-accent" />
+        <div aria-hidden className="pointer-events-none absolute -left-14 -top-14 h-32 w-32 rounded-full sm:-left-16 sm:-top-16 sm:h-56 sm:w-56 border-2 border-ink bg-sun" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-16 -right-12 h-36 w-36 rounded-full sm:-bottom-20 sm:-right-10 sm:h-64 sm:w-64 border-2 border-ink bg-accent" />
         <div className="relative">
           <h2 className="mx-auto max-w-3xl font-display text-[clamp(34px,5.4vw,68px)] font-extrabold leading-[1.02] tracking-[-0.04em]">
             Want to see <span className="inline-block -rotate-2 rounded-xl border-2 border-ink bg-white px-3">yours?</span>
@@ -171,8 +171,10 @@ export function Contact() {
               <Mail className="h-5 w-5" /> Email
             </a>
           </div>
-          <p className="mt-7 break-words text-[14.5px] font-semibold">
-            {contact.phoneDisplay} &nbsp;|&nbsp; {contact.email}
+          <p className="mt-7 flex flex-col items-center gap-1 break-all text-[14.5px] font-semibold sm:flex-row sm:justify-center sm:gap-3">
+            <span>{contact.phoneDisplay}</span>
+            <span aria-hidden className="hidden sm:inline">|</span>
+            <span>{contact.email}</span>
           </p>
         </div>
       </div>

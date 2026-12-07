@@ -79,7 +79,7 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-x-clip gutter pb-16 pt-12 md:pb-24 md:pt-16">
       {/* Colour blobs behind the hero. Decorative only. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden" style={{ opacity: 'var(--blob-o)' }}>
         <div className="absolute -left-24 top-10 h-[340px] w-[340px] rounded-full bg-sun/60 blur-[90px] sm:h-[460px] sm:w-[460px]" />
         <div className="absolute right-[-120px] top-[-60px] h-[380px] w-[380px] rounded-full bg-secondary/40 blur-[100px] sm:h-[520px] sm:w-[520px]" />
         <div className="absolute bottom-[-80px] left-1/3 h-[320px] w-[320px] rounded-full bg-accent/35 blur-[100px] sm:h-[440px] sm:w-[440px]" />
