@@ -3,17 +3,44 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; background: #06081a; overflow-x: clip; }
-  body { @apply bg-ink text-white font-sans antialiased; overflow-x: clip; }
-  ::selection { background: rgba(255, 46, 126, 0.35); }
+  html { scroll-behavior: smooth; overflow-x: clip; @apply bg-base-100; }
+  body { @apply bg-base-100 text-base-content font-sans antialiased; overflow-x: clip; }
+  ::selection { @apply bg-secondary text-ink; }
+  :focus-visible { outline: 3px solid oklch(var(--a)); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
 }
 
 @layer components {
   .gutter { padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
-  .glass { @apply bg-white/[0.04] border border-white/10 backdrop-blur-xl; }
-  .text-grad { background: linear-gradient(95deg, #ff6b2c 0%, #ff2e7e 55%, #a78bfa 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .bg-grad { background: linear-gradient(95deg, #ff6b2c 0%, #ff2e7e 60%, #9b6bff 100%); }
-  .ring-grad { position: relative; }
-  .ring-grad::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, rgba(255,107,44,.7), rgba(255,46,126,.35) 40%, rgba(124,92,255,.15) 70%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
-  .grain::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* Thick outline + hard offset shadow: the light neo-brutalist touch. */
+  .brut { @apply border-2 border-line shadow-hard; }
+  .brut-sm { @apply border-2 border-line shadow-hard-sm; }
+  .lift { @apply transition-[transform,box-shadow] duration-200 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0; }
+
+  /* A highlighter block behind key words. Ink text keeps it AA in both themes. */
+  .marker {
+    @apply text-ink;
+    padding: 0 .18em;
+    margin: 0 -.04em;
+    border-radius: .18em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background: var(--marker, rgb(var(--c-sun)));
+  }
+
+  /* Tilted sticker label. */
+  .sticker { @apply inline-flex items-center gap-1.5 rounded-full border-2 border-line px-3 py-1 text-[12.5px] font-bold text-ink shadow-hard-sm; }
+
+  .grain::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .035; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+}
+
+/* Smooth theme switch. Added for a moment by the toggle, never under reduced motion. */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease, fill .3s ease, box-shadow .3s ease !important;
 }

@@ -1,20 +1,22 @@
 import { motion } from 'framer-motion'
-import { BellRing, CheckCircle2, MapPin, Phone } from 'lucide-react'
-import { Button } from './ui'
+import { BellRing, CheckCircle2, MapPin, Phone, Sparkles } from 'lucide-react'
+import { Button, Mark } from './ui'
 import { contact } from '../content'
 import graceplace from '../assets/graceplace.jpg'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
+// The device frames and the sample site inside the phone are illustrations of hardware
+// and of a client's site, so they keep fixed colours in both themes on purpose.
 function Laptop() {
   return (
     <div className="relative">
-      <div className="rounded-[18px] border border-white/15 bg-[#0d1030] p-2 shadow-[0_40px_120px_-30px_rgba(124,92,255,.55)]">
+      <div className="rounded-[18px] border-2 border-line bg-ink p-2 shadow-hard-lg">
         <div className="flex items-center gap-1.5 px-2 pb-2 pt-1">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="ml-3 truncate rounded-md bg-white/[0.06] px-3 py-0.5 text-[11px] text-white/55">graceplacewpg.ca</span>
+          <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
+          <span className="h-2.5 w-2.5 rounded-full bg-sun" />
+          <span className="h-2.5 w-2.5 rounded-full bg-mint" />
+          <span className="ml-3 truncate rounded-md bg-white/10 px-3 py-0.5 text-[11px] text-white/75">graceplacewpg.ca</span>
         </div>
         <img
           src={graceplace}
@@ -24,22 +26,21 @@ function Laptop() {
           height={680}
         />
       </div>
-      <div className="mx-auto h-3 w-[104%] -translate-x-[2%] rounded-b-2xl bg-gradient-to-b from-[#2a2d4d] to-[#14162e]" />
     </div>
   )
 }
 
 function Phone_() {
   return (
-    <div className="w-[128px] rounded-[28px] border border-white/20 bg-[#0b0b12] p-[6px] shadow-[0_30px_80px_-20px_rgba(0,0,0,.9)] sm:w-[158px]">
-      <div className="overflow-hidden rounded-[24px] bg-white text-[#111]">
+    <div className="w-[128px] rounded-[28px] border-2 border-line bg-ink p-[6px] shadow-hard sm:w-[158px]">
+      <div className="overflow-hidden rounded-[22px] bg-white text-[#111]">
         <div className="flex justify-between px-4 pb-1 pt-2 text-[9px] font-bold">
           <span>9:41</span>
           <span>5G</span>
         </div>
         <div className="bg-[#163a62] px-3 pb-4 pt-3 text-white">
-          <p className="font-display text-[14px] font-bold leading-tight">Sample Plumbing Co.</p>
-          <p className="mt-1 text-[9px] text-white/80">Drains, water heaters and repairs</p>
+          <p className="text-[14px] font-bold leading-tight">Sample Plumbing Co.</p>
+          <p className="mt-1 text-[9px] text-white/85">Drains, water heaters and repairs</p>
           <span className="mt-2.5 inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[9px] font-bold text-[#163a62]">
             <Phone className="h-2.5 w-2.5" /> Call now
           </span>
@@ -51,7 +52,7 @@ function Phone_() {
             </div>
           ))}
         </div>
-        <div className="m-2.5 mt-1 rounded-md border border-[#e2e4ea] p-2 text-[8.5px] text-[#666]">
+        <div className="m-2.5 mt-1 rounded-md border border-[#e2e4ea] p-2 text-[8.5px] text-[#555]">
           Request a quote
           <div className="my-1 h-1.5 rounded bg-[#eef0f4]" />
           <div className="mb-1.5 h-1.5 rounded bg-[#eef0f4]" />
@@ -62,13 +63,13 @@ function Phone_() {
   )
 }
 
-function Chip({ icon, title, sub, className }: { icon: React.ReactNode; title: string; sub: string; className: string }) {
+function Chip({ icon, iconBg, title, sub, className }: { icon: React.ReactNode; iconBg: string; title: string; sub: string; className: string }) {
   return (
-    <div className={`glass flex items-center gap-3 rounded-2xl px-3.5 py-2.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)] ${className}`}>
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white/10">{icon}</span>
+    <div className={`brut-sm flex items-center gap-3 rounded-2xl bg-base-100 px-3.5 py-2.5 ${className}`}>
+      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border-2 border-line text-ink ${iconBg}`}>{icon}</span>
       <span className="leading-tight">
-        <span className="block text-[12.5px] font-semibold text-white">{title}</span>
-        <span className="block text-[11px] text-mist">{sub}</span>
+        <span className="block text-[12.5px] font-bold">{title}</span>
+        <span className="block text-[11px] text-muted">{sub}</span>
       </span>
     </div>
   )
@@ -76,36 +77,46 @@ function Chip({ icon, title, sub, className }: { icon: React.ReactNode; title: s
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-x-clip gutter pb-20 pt-14 md:pb-28 md:pt-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
+    <section id="top" className="relative overflow-x-clip gutter pb-16 pt-12 md:pb-24 md:pt-16">
+      {/* Colour blobs behind the hero. Decorative only. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
+        <div className="absolute -left-24 top-10 h-[340px] w-[340px] rounded-full bg-sun/60 blur-[90px] sm:h-[460px] sm:w-[460px]" />
+        <div className="absolute right-[-120px] top-[-60px] h-[380px] w-[380px] rounded-full bg-secondary/40 blur-[100px] sm:h-[520px] sm:w-[520px]" />
+        <div className="absolute bottom-[-80px] left-1/3 h-[320px] w-[320px] rounded-full bg-accent/35 blur-[100px] sm:h-[440px] sm:w-[440px]" />
+        <div className="absolute bottom-20 right-1/4 h-[260px] w-[260px] rounded-full bg-primary/35 blur-[90px]" />
+      </div>
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         <div>
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease }}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-[13px] font-medium text-white/80"
+            transition={{ duration: 0.6, ease }}
+            className="mb-7 flex flex-wrap items-center gap-3"
           >
-            <span className="relative flex h-5 items-center rounded-full bg-emerald-400/15 px-2 text-[11px] font-semibold text-emerald-300">
-              <span className="mr-1.5 h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-              Open
+            <span className="sticker -rotate-3 bg-mint">
+              <span className="h-2 w-2 rounded-full bg-ink motion-safe:animate-pulse" />
+              Open for new projects
             </span>
-            Web developer in Winnipeg
-          </motion.p>
+            <span className="sticker rotate-2 bg-base-100 text-base-content">
+              <MapPin className="h-3.5 w-3.5" /> Winnipeg, MB
+            </span>
+          </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.05, ease }}
-            className="font-display text-[clamp(44px,6.2vw,80px)] font-extrabold leading-[0.98] tracking-[-0.035em]"
+            transition={{ duration: 0.8, delay: 0.05, ease }}
+            className="font-display text-[clamp(36px,5vw,66px)] font-extrabold leading-[1.04] tracking-[-0.04em]"
           >
-            Websites as good as <span className="text-grad">the work you do.</span>
+            Websites as good as <Mark color="orange">the work</Mark> <Mark color="sun">you do.</Mark>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.15, ease }}
-            className="mt-7 max-w-[34rem] text-[clamp(17px,1.5vw,19.5px)] leading-relaxed text-mist"
+            transition={{ duration: 0.8, delay: 0.12, ease }}
+            className="mt-7 max-w-[34rem] text-[clamp(17px,1.5vw,19.5px)] leading-relaxed text-muted"
           >
             I design and build fast, modern websites for Winnipeg trades, churches and small businesses. You see a free preview of your
             homepage before you spend a dollar.
@@ -114,8 +125,8 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.25, ease }}
-            className="mt-9 flex flex-wrap gap-3"
+            transition={{ duration: 0.8, delay: 0.2, ease }}
+            className="mt-9 flex flex-wrap gap-4"
           >
             <Button href="#contact" arrow>
               Get your free preview
@@ -125,45 +136,56 @@ export default function Hero() {
             </Button>
           </motion.div>
 
-          <p className="mt-6 text-[14px] text-mist">
-            Or text <a href={`sms:${contact.phoneHref}`} className="font-semibold text-white underline decoration-white/25 underline-offset-4 hover:decoration-rose">{contact.phoneDisplay}</a>
+          <p className="mt-6 text-[15px] text-muted">
+            Or text{' '}
+            <a
+              href={`sms:${contact.phoneHref}`}
+              className="font-bold text-base-content underline decoration-secondary decoration-[3px] underline-offset-4"
+            >
+              {contact.phoneDisplay}
+            </a>
           </p>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.2, ease }}
-          className="relative mx-auto w-full max-w-[620px] pb-12 pt-24 sm:pt-0"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.15, ease }}
+          className="relative mx-auto w-full max-w-[620px] pb-12 pt-28 sm:pt-6"
         >
-          <div className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(255,46,126,.28),rgba(124,92,255,.14)_55%,transparent)] blur-2xl" />
-          <div className="ml-auto w-[86%]">
+          <div className="relative ml-auto w-[88%]">
+            <span className="sticker absolute -top-4 left-[35%] z-20 rotate-[-6deg] bg-secondary">
+              <Sparkles className="h-3.5 w-3.5" /> Live and in use
+            </span>
             <Laptop />
           </div>
-          <div className="absolute -bottom-3 left-0 animate-float sm:-bottom-6">
+          <div className="absolute -bottom-3 left-0 motion-safe:animate-float sm:-bottom-6">
             <Phone_ />
           </div>
           <Chip
-            className="absolute -right-2 top-[-18px] hidden animate-float-slow sm:flex"
-            icon={<BellRing className="h-4 w-4 text-ember" />}
+            className="absolute -right-2 top-[-26px] hidden motion-safe:animate-float-slow sm:flex"
+            iconBg="bg-primary"
+            icon={<BellRing className="h-4 w-4" />}
             title="New quote request"
             sub="Sent from your website"
           />
           <Chip
-            className="absolute -right-4 bottom-16 hidden animate-float sm:flex"
-            icon={<MapPin className="h-4 w-4 text-sky" />}
+            className="absolute -right-4 bottom-16 hidden motion-safe:animate-float sm:flex"
+            iconBg="bg-accent"
+            icon={<MapPin className="h-4 w-4" />}
             title="Google Business Profile"
             sub="Set up and on the map"
           />
           <Chip
-            className="absolute bottom-[-30px] right-10 hidden animate-float-slow md:flex"
-            icon={<CheckCircle2 className="h-4 w-4 text-emerald-300" />}
+            className="absolute bottom-[-30px] right-10 hidden motion-safe:animate-float-slow md:flex"
+            iconBg="bg-mint"
+            icon={<CheckCircle2 className="h-4 w-4" />}
             title="Domain in your name"
             sub="yourbusiness.ca"
           />
         </motion.div>
       </div>
-      <p className="mx-auto mt-14 max-w-6xl text-[12.5px] text-white/40">
+      <p className="relative mx-auto mt-14 max-w-6xl text-[13px] text-muted">
         Laptop: graceplacewpg.ca, built by me. Phone and notifications: an example of what your site can do.
       </p>
     </section>

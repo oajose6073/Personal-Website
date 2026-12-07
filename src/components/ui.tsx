@@ -4,41 +4,81 @@ import { ArrowRight } from 'lucide-react'
 type ButtonProps = {
   href: string
   children: ReactNode
-  variant?: 'primary' | 'ghost'
+  variant?: 'primary' | 'ghost' | 'dark'
   className?: string
   arrow?: boolean
 }
 
 export function Button({ href, children, variant = 'primary', className = '', arrow = false }: ButtonProps) {
   const base =
-    'group inline-flex items-center justify-center gap-2 rounded-full px-6 h-12 text-[15px] font-semibold whitespace-nowrap transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky'
-  const styles =
-    variant === 'primary'
-      ? 'bg-grad text-white shadow-[0_10px_40px_-10px_rgba(255,46,126,.7)] hover:shadow-[0_14px_50px_-8px_rgba(255,46,126,.85)] hover:-translate-y-0.5'
-      : 'glass text-white/90 hover:bg-white/[0.08] hover:text-white'
+    'btn group h-12 min-h-12 whitespace-nowrap rounded-full px-6 text-[15px] font-bold brut lift hover:border-line'
+  const styles = {
+    primary: 'btn-primary hover:bg-primary',
+    ghost: 'bg-base-100 text-base-content hover:bg-base-200',
+    dark: 'bg-neutral text-neutral-content hover:bg-neutral',
+  }[variant]
   return (
     <a href={href} className={`${base} ${styles} ${className}`}>
       {children}
-      {arrow && <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />}
+      {arrow && <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />}
     </a>
   )
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
+const stickerFills = {
+  sun: 'bg-sun',
+  pink: 'bg-secondary',
+  orange: 'bg-primary',
+  blue: 'bg-accent',
+  mint: 'bg-mint',
+} as const
+
+export type Fill = keyof typeof stickerFills
+
+export function Eyebrow({ children, fill = 'sun', tilt = -2 }: { children: ReactNode; fill?: Fill; tilt?: number }) {
   return (
-    <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[13px] font-medium text-white/80">
-      <span className="h-1.5 w-1.5 rounded-full bg-grad" />
+    <p className={`sticker mb-6 ${stickerFills[fill]}`} style={{ transform: `rotate(${tilt}deg)` }}>
       {children}
     </p>
   )
 }
 
-export function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: ReactNode; intro?: ReactNode }) {
+export function SectionHeading({
+  eyebrow,
+  title,
+  intro,
+  fill,
+  tilt,
+}: {
+  eyebrow: string
+  title: ReactNode
+  intro?: ReactNode
+  fill?: Fill
+  tilt?: number
+}) {
   return (
     <div className="max-w-3xl">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="font-display text-[clamp(34px,4.4vw,56px)] font-bold leading-[1.04] tracking-[-0.03em]">{title}</h2>
-      {intro && <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-mist">{intro}</p>}
+      <Eyebrow fill={fill} tilt={tilt}>
+        {eyebrow}
+      </Eyebrow>
+      <h2 className="font-display text-[clamp(30px,4.2vw,54px)] font-extrabold leading-[1.08] tracking-[-0.03em]">{title}</h2>
+      {intro && <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">{intro}</p>}
     </div>
+  )
+}
+
+/** Word(s) on a highlighter block. */
+export function Mark({ children, color = 'sun' }: { children: ReactNode; color?: Fill }) {
+  const vars: Record<Fill, string> = {
+    sun: 'rgb(var(--c-sun))',
+    pink: 'oklch(var(--s))',
+    orange: 'oklch(var(--p))',
+    blue: 'oklch(var(--a))',
+    mint: 'rgb(var(--c-mint))',
+  }
+  return (
+    <span className="marker" style={{ ['--marker' as string]: vars[color] }}>
+      {children}
+    </span>
   )
 }

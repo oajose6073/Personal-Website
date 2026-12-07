@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, Mail, MessageCircle, Phone, Plus } from 'lucide-react'
-import { Button, SectionHeading } from './ui'
+import { Button, Mark, SectionHeading } from './ui'
 import { contact, faqs, services, steps } from '../content'
+
+const stepFills = ['bg-primary', 'bg-secondary', 'bg-accent']
 
 export function Process() {
   return (
@@ -10,21 +12,24 @@ export function Process() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="How it works"
+          fill="mint"
           title={
             <>
-              Three steps. <span className="text-grad">No guesswork.</span>
+              Three steps. <Mark color="blue">No guesswork.</Mark>
             </>
           }
         />
-        <ol className="relative mt-14 grid gap-5 md:grid-cols-3">
-          <div className="pointer-events-none absolute left-0 right-0 top-[38px] hidden h-px bg-gradient-to-r from-ember/60 via-rose/40 to-violet/20 md:block" />
-          {steps.map((s) => (
-            <li key={s.n} className="relative rounded-[24px] border border-white/10 bg-ink/60 p-7 backdrop-blur">
-              <span className="relative z-10 grid h-[52px] w-[52px] place-items-center rounded-2xl bg-grad font-display text-[18px] font-extrabold shadow-[0_10px_30px_-10px_rgba(255,46,126,.8)]">
+        <ol className="relative mt-14 grid gap-6 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.n} className="brut lift relative rounded-[24px] bg-base-100 p-7">
+              <span
+                className={`grid h-[52px] w-[52px] place-items-center rounded-2xl border-2 border-line font-display text-[18px] font-extrabold text-ink ${stepFills[i % 3]}`}
+                style={{ transform: `rotate(${i % 2 ? 4 : -4}deg)` }}
+              >
                 {s.n}
               </span>
-              <h3 className="mt-6 font-display text-[22px] font-bold tracking-tight">{s.title}</h3>
-              <p className="mt-2.5 leading-relaxed text-mist">{s.body}</p>
+              <h3 className="mt-6 font-display text-[20px] font-bold tracking-tight">{s.title}</h3>
+              <p className="mt-2.5 leading-relaxed text-muted">{s.body}</p>
             </li>
           ))}
         </ol>
@@ -39,40 +44,44 @@ export function Services() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Services and pricing"
+          fill="pink"
+          tilt={2}
           title={
             <>
-              Clear prices. <span className="text-grad">No surprises.</span>
+              Clear prices. <Mark color="orange">No surprises.</Mark>
             </>
           }
           intro="Half up front and half when it goes live. Every build includes your first month of care."
         />
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mt-14 grid gap-8 lg:grid-cols-3">
           {services.map((s) => (
             <div
               key={s.n}
-              className={`relative flex flex-col rounded-[28px] p-8 ${
-                s.featured ? 'ring-grad bg-gradient-to-b from-white/[0.08] to-white/[0.02]' : 'border border-white/10 bg-white/[0.03]'
-              }`}
+              className={`brut lift relative flex flex-col rounded-[28px] p-8 ${s.featured ? 'bg-primary text-ink' : 'bg-base-100'}`}
             >
               {s.featured && (
-                <span className="absolute right-6 top-6 rounded-full bg-grad px-3 py-1 text-[11.5px] font-bold">Start here</span>
+                <span className="sticker absolute -top-4 right-6 rotate-6 bg-sun">Start here</span>
               )}
-              <span className="font-display text-[15px] font-bold text-white/40">{s.n}</span>
-              <p className="mt-3 text-[13px] font-semibold text-ember">{s.tag}</p>
-              <h3 className="mt-1 font-display text-[23px] font-bold tracking-tight">{s.title}</h3>
+              <span className={`font-display text-[15px] font-bold ${s.featured ? '' : 'text-muted'}`}>{s.n}</span>
+              <p className="mt-3 text-[13px] font-bold uppercase tracking-[0.1em]">{s.tag}</p>
+              <h3 className="mt-1 font-display text-[21px] font-bold tracking-tight">{s.title}</h3>
               <p className="mt-6 flex items-baseline gap-2">
-                <span className="font-display text-[46px] font-extrabold leading-none tracking-[-0.03em]">{s.price}</span>
-                {s.unit && <span className="text-[15px] text-mist">{s.unit}</span>}
+                <span className="font-display text-[42px] font-extrabold leading-none tracking-[-0.04em]">{s.price}</span>
+                {s.unit && <span className={`text-[15px] ${s.featured ? 'font-semibold' : 'text-muted'}`}>{s.unit}</span>}
               </p>
               <ul className="mb-8 mt-7 grid gap-3">
                 {s.points.map((p) => (
-                  <li key={p} className="flex gap-3 text-[15px] text-white/80">
-                    <Check className="mt-0.5 h-[18px] w-[18px] shrink-0 text-rose" />
+                  <li key={p} className="flex gap-3 text-[15px]">
+                    <span
+                      className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-line text-ink ${s.featured ? 'bg-sun' : 'bg-mint'}`}
+                    >
+                      <Check className="h-3 w-3" strokeWidth={3.5} />
+                    </span>
                     {p}
                   </li>
                 ))}
               </ul>
-              <Button href="#contact" variant={s.featured ? 'primary' : 'ghost'} className="mt-auto w-full" arrow>
+              <Button href="#contact" variant={s.featured ? 'dark' : 'ghost'} className="mt-auto w-full" arrow>
                 {s.cta}
               </Button>
             </div>
@@ -88,24 +97,37 @@ export function Faq() {
   return (
     <section id="faq" className="gutter scroll-mt-24 py-20 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.4fr]">
-        <SectionHeading eyebrow="FAQ" title="Questions people ask" intro="Anything else, just text me." />
-        <div className="grid gap-3">
+        <SectionHeading eyebrow="FAQ" fill="sun" title="Questions people ask" intro="Anything else, just text me." />
+        <div className="grid gap-4">
           {faqs.map((f, i) => {
             const isOpen = open === i
             return (
-              <div key={f.q} className={`rounded-[20px] border transition-colors ${isOpen ? 'border-white/20 bg-white/[0.05]' : 'border-white/10 bg-white/[0.02]'}`}>
-                <button
-                  id={`faq-q-${i}`}
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left font-display text-[17.5px] font-semibold tracking-tight"
-                  aria-expanded={isOpen}
+              <div key={f.q} className={`rounded-[20px] border-2 border-line transition-[box-shadow,background-color] ${isOpen ? 'bg-base-200 shadow-hard' : 'bg-base-100 shadow-hard-sm'}`}>
+                <h3>
+                  <button
+                    id={`faq-q-${i}`}
+                    type="button"
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="flex w-full items-center justify-between gap-6 rounded-[18px] px-6 py-5 text-left font-display text-[16px] font-bold tracking-tight"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-a-${i}`}
+                  >
+                    {f.q}
+                    <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-line text-ink transition-transform duration-300 motion-reduce:transition-none ${isOpen ? 'rotate-45 bg-secondary' : 'bg-sun'}`}>
+                      <Plus className="h-4 w-4" strokeWidth={3} />
+                    </span>
+                  </button>
+                </h3>
+                <motion.div
+                  id={`faq-a-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-q-${i}`}
+                  initial={false}
+                  animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
                 >
-                  {f.q}
-                  <Plus className={`h-5 w-5 shrink-0 text-white/60 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
-                </button>
-                <motion.div initial={false} animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden">
-                  <p className="px-6 pb-6 leading-relaxed text-mist">{f.a}</p>
+                  <p className="px-6 pb-6 leading-relaxed text-muted">{f.a}</p>
                 </motion.div>
               </div>
             )
@@ -119,27 +141,37 @@ export function Faq() {
 export function Contact() {
   return (
     <section id="contact" className="gutter scroll-mt-24 py-20 md:py-24">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[36px] border border-white/10 px-6 py-16 text-center sm:px-12 md:py-24">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_90%_at_50%_0%,rgba(255,46,126,.35),transparent_60%),radial-gradient(60%_80%_at_0%_100%,rgba(255,107,44,.28),transparent_60%),radial-gradient(60%_80%_at_100%_100%,rgba(124,92,255,.3),transparent_60%)]" />
+      <div className="brut relative mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-secondary px-6 py-16 text-center text-ink sm:px-12 md:py-24">
+        <div aria-hidden className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full border-2 border-ink bg-sun" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-20 -right-10 h-64 w-64 rounded-full border-2 border-ink bg-accent" />
         <div className="relative">
-          <h2 className="mx-auto max-w-3xl font-display text-[clamp(38px,5.6vw,72px)] font-extrabold leading-[1] tracking-[-0.035em]">
-            Want to see <span className="text-grad">yours?</span>
+          <h2 className="mx-auto max-w-3xl font-display text-[clamp(34px,5.4vw,68px)] font-extrabold leading-[1.02] tracking-[-0.04em]">
+            Want to see <span className="inline-block -rotate-2 rounded-xl border-2 border-ink bg-white px-3">yours?</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-[18px] leading-relaxed text-white/75">
+          <p className="mx-auto mt-7 max-w-xl text-[18px] font-medium leading-relaxed">
             Text me your business name and I will send you a free preview of your homepage. No cost, no obligation.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href={`sms:${contact.phoneHref}`} className="inline-flex h-14 items-center gap-2.5 rounded-full bg-white px-7 text-[16px] font-semibold text-ink transition hover:-translate-y-0.5">
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <a
+              href={`sms:${contact.phoneHref}`}
+              className="inline-flex h-14 items-center gap-2.5 rounded-full border-2 border-ink bg-ink px-7 text-[16px] font-bold text-white shadow-[4px_4px_0_0_#fff] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+            >
               <MessageCircle className="h-5 w-5" /> Text {contact.phoneDisplay}
             </a>
-            <a href={`tel:${contact.phoneHref}`} className="glass inline-flex h-14 items-center gap-2.5 rounded-full px-7 text-[16px] font-semibold">
+            <a
+              href={`tel:${contact.phoneHref}`}
+              className="inline-flex h-14 items-center gap-2.5 rounded-full border-2 border-ink bg-white px-7 text-[16px] font-bold text-ink shadow-[4px_4px_0_0_#15110E] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+            >
               <Phone className="h-5 w-5" /> Call
             </a>
-            <a href={`mailto:${contact.email}`} className="glass inline-flex h-14 items-center gap-2.5 rounded-full px-7 text-[16px] font-semibold">
+            <a
+              href={`mailto:${contact.email}`}
+              className="inline-flex h-14 items-center gap-2.5 rounded-full border-2 border-ink bg-white px-7 text-[16px] font-bold text-ink shadow-[4px_4px_0_0_#15110E] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+            >
               <Mail className="h-5 w-5" /> Email
             </a>
           </div>
-          <p className="mt-6 text-[14px] text-white/55">
+          <p className="mt-7 break-words text-[14.5px] font-semibold">
             {contact.phoneDisplay} &nbsp;|&nbsp; {contact.email}
           </p>
         </div>
@@ -150,18 +182,18 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="gutter border-t border-white/[0.07] py-10">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 text-[14px] text-mist">
-        <div className="flex items-center gap-2.5">
-          <span className="grid h-7 w-7 place-items-center rounded-lg bg-grad font-display text-[13px] font-extrabold text-white">O</span>
-          <span className="font-display font-semibold text-white">Olamilekan</span>
+    <footer className="gutter border-t-2 border-line py-10">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 text-[14px] text-muted">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="grid h-8 w-8 -rotate-6 place-items-center rounded-lg border-2 border-line bg-primary font-display text-[13px] font-extrabold text-ink">O</span>
+          <span className="font-display font-bold text-base-content">Olamilekan</span>
           <span>Web developer in {contact.city}</span>
         </div>
-        <nav className="flex flex-wrap gap-6">
-          <a href="#work" className="hover:text-white">Work</a>
-          <a href="#services" className="hover:text-white">Pricing</a>
-          <a href="#faq" className="hover:text-white">FAQ</a>
-          <a href="#contact" className="hover:text-white">Contact</a>
+        <nav className="flex flex-wrap gap-6 font-semibold">
+          <a href="#work" className="hover:text-base-content hover:underline">Work</a>
+          <a href="#services" className="hover:text-base-content hover:underline">Pricing</a>
+          <a href="#faq" className="hover:text-base-content hover:underline">FAQ</a>
+          <a href="#contact" className="hover:text-base-content hover:underline">Contact</a>
         </nav>
         <p>© 2026 Olamilekan</p>
       </div>
