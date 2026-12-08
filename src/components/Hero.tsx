@@ -1,202 +1,216 @@
-import { motion } from 'framer-motion'
-import { BellRing, CheckCircle2, MapPin, Phone, Sparkles } from 'lucide-react'
-import { Button, Mark } from './ui'
-import { contact } from '../content'
+import { useRef, type ReactNode } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Check, Mail, MapPin, Phone } from 'lucide-react'
+import { contact, hero } from '../content'
+import { EASE, SPRING, useFinePointer } from '../motion'
+import { MagneticLink } from './ui'
 import graceplace from '../assets/graceplace.jpg'
 
-const ease = [0.16, 1, 0.3, 1] as const
+const E = 'cubic-bezier(.16,1,.3,1)'
 
-// The device frames and the sample site inside the phone are illustrations of hardware
-// and of a client's site, so they keep fixed colours in both themes on purpose.
-function Laptop() {
+/** Lead, CTAs and badges: fade up 18px, 1s, staggered 110ms from 600ms. */
+function Fade({ i, className = '', children }: { i: number; className?: string; children: ReactNode }) {
+  const reduce = useReducedMotion()
   return (
-    <div className="relative">
-      <div className="rounded-[18px] border-2 border-line bg-ink p-2 shadow-hard-lg">
-        <div className="flex items-center gap-1.5 px-2 pb-2 pt-1">
-          <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
-          <span className="h-2.5 w-2.5 rounded-full bg-sun" />
-          <span className="h-2.5 w-2.5 rounded-full bg-mint" />
-          {/* The URL is centred in its own slot and "Live" sits at the end of the same row,
-              so the sticker can never cover the URL and the phone mockup stays clear of it. */}
-          <span className="flex min-w-0 flex-1 justify-end px-2 sm:justify-center">
-            <span className="whitespace-nowrap rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-white/75 sm:px-3">graceplacewpg.ca</span>
-          </span>
-          <span className="sticker hidden shrink-0 -rotate-6 gap-1 bg-secondary px-2 py-0 text-[11px] min-[400px]:inline-flex">
-            <Sparkles className="h-3 w-3" /> Live
-          </span>
-        </div>
-        <img
-          src={graceplace}
-          alt="The GracePlace Winnipeg homepage, built by Olamilekan"
-          className="block w-full rounded-[10px]"
-          width={1283}
-          height={680}
-        />
-      </div>
-    </div>
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1, delay: 0.6 + i * 0.11, ease: EASE }}
+    >
+      {children}
+    </motion.div>
   )
 }
 
-function Phone_() {
+// The device frames and the example site inside the phone are illustrations, so their
+// inner colours are fixed. The frames use the `device` token so they read in both themes.
+function Laptop() {
+  const reduce = useReducedMotion()
   return (
-    <div className="w-[128px] rounded-[28px] border-2 border-line bg-ink p-[6px] shadow-hard sm:w-[158px]">
-      <div className="overflow-hidden rounded-[22px] bg-white text-[#111]">
-        <div className="flex justify-between px-4 pb-1 pt-2 text-[9px] font-bold">
+    <motion.div
+      className="rounded-2xl bg-device p-[9px] shadow-laptop"
+      style={{ transformPerspective: 1400 }}
+      initial={reduce ? false : { opacity: 0, y: 60, rotateX: 18 }}
+      animate={{ opacity: 1, y: 0, rotateX: 0 }}
+      transition={{ duration: 1.4, delay: 0.3, ease: EASE }}
+    >
+      <div className="flex items-center gap-1.5 px-1.5 pb-[9px] pt-[3px]">
+        <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-panel-frame" />
+        <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-panel-frame" />
+        <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-panel-frame" />
+        {/* Below 400px the URL sits right, next to "Live", so the phone mockup never covers it. */}
+        <span className="flex min-w-0 flex-1 justify-end min-[400px]:justify-center">
+          <span className="whitespace-nowrap rounded-md bg-[#2A251E] px-2.5 py-[3px] font-mono text-[11px] text-[#A39B8D]">graceplacewpg.ca</span>
+        </span>
+        <span className="shrink-0 rounded-full bg-accent px-[9px] py-0.5 text-[11px] font-bold text-ink">{hero.liveLabel}</span>
+      </div>
+      <img src={graceplace} alt={hero.laptopAlt} className="block w-full rounded-lg" width={1283} height={680} />
+    </motion.div>
+  )
+}
+
+function PhoneMock() {
+  const reduce = useReducedMotion()
+  const p = hero.samplePhone
+  return (
+    <motion.div
+      className="w-[clamp(118px,13vw,150px)] rounded-[26px] bg-device p-1.5 shadow-phone"
+      animate={reduce ? undefined : { y: [0, -12, 0], rotate: [-1.5, 0, -1.5] }}
+      transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <div className="overflow-hidden rounded-[20px] bg-white text-[#111]">
+        <div className="flex justify-between px-3.5 pb-[3px] pt-[7px] text-[9px] font-bold">
           <span>9:41</span>
           <span>5G</span>
         </div>
-        <div className="bg-[#163a62] px-3 pb-4 pt-3 text-white">
-          <p className="text-[14px] font-bold leading-tight">Sample Plumbing Co.</p>
-          <p className="mt-1 text-[9px] text-white/85">Drains, water heaters and repairs</p>
-          <span className="mt-2.5 inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[9px] font-bold text-[#163a62]">
-            <Phone className="h-2.5 w-2.5" /> Call now
+        <div className="bg-[#163A62] px-[11px] pb-[13px] pt-2.5 text-white">
+          <div className="text-[13px] font-bold leading-[1.15]">{p.business}</div>
+          <div className="mt-1 text-[8.5px] opacity-[.85]">{p.tagline}</div>
+          <span className="mt-2 inline-flex items-center gap-1 rounded-[5px] bg-white px-[7px] py-[3px] text-[8.5px] font-bold text-[#163A62]">
+            <Phone className="h-2 w-2" /> {p.call}
           </span>
         </div>
-        <div className="grid gap-1.5 p-2.5">
-          {['Drain cleaning', 'Water heaters', 'Leak repair'].map((s) => (
-            <div key={s} className="rounded border-l-2 border-[#163a62] bg-[#f1f3f7] px-2 py-1.5 text-[9px] font-semibold">
+        <div className="grid gap-[5px] p-2">
+          {p.services.map((s) => (
+            <div key={s} className="border-l-2 border-[#163A62] bg-[#F1F3F7] px-[7px] py-[5px] text-[8.5px] font-semibold">
               {s}
             </div>
           ))}
         </div>
-        <div className="m-2.5 mt-1 rounded-md border border-[#e2e4ea] p-2 text-[8.5px] text-[#555]">
-          Request a quote
-          <div className="my-1 h-1.5 rounded bg-[#eef0f4]" />
-          <div className="mb-1.5 h-1.5 rounded bg-[#eef0f4]" />
-          <div className="rounded bg-[#163a62] py-1 text-center font-bold text-white">Send</div>
+        <div className="mx-2 mb-2 rounded-[5px] border border-[#E2E4EA] p-1.5 text-[8px] text-[#555]">
+          {p.form}
+          <div className="my-1 h-[5px] rounded-[3px] bg-[#EEF0F4]" />
+          <div className="rounded-[3px] bg-[#163A62] p-[3px] text-center font-bold text-white">{p.send}</div>
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }
 
-function Chip({ icon, iconBg, title, sub, className }: { icon: React.ReactNode; iconBg: string; title: string; sub: string; className: string }) {
+function Chip({ i, icon, iconClass, title, sub, mono }: { i: number; icon: ReactNode; iconClass: string; title: string; sub: string; mono?: boolean }) {
+  const reduce = useReducedMotion()
   return (
-    <div className={`brut-sm flex items-center gap-3 rounded-2xl bg-base-100 px-3.5 py-2.5 ${className}`}>
-      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border-2 border-line text-ink ${iconBg}`}>{icon}</span>
-      <span className="leading-tight">
-        <span className="block text-[12.5px] font-bold">{title}</span>
-        <span className="block text-[11px] text-muted">{sub}</span>
-      </span>
-    </div>
+    <motion.div
+      initial={reduce ? false : { opacity: 0, scale: 0.6, y: 20 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.9, delay: 1.1 + i * 0.22, ease: SPRING }}
+    >
+      <motion.div
+        className="flex items-center gap-3 rounded-[14px] border border-line bg-surface py-2.5 pl-2.5 pr-4 shadow-chip"
+        animate={reduce ? undefined : { y: [0, -8, 0] }}
+        transition={{ duration: 4.2 + i * 0.7, delay: i * 0.4, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-[9px] ${iconClass}`}>{icon}</span>
+        <span className="leading-[1.25]">
+          <b className="block text-[12.5px]">{title}</b>
+          <span className={`text-[11px] text-muted-3 ${mono ? 'font-mono' : ''}`}>{sub}</span>
+        </span>
+      </motion.div>
+    </motion.div>
   )
 }
+
+// Parallax depth per layer: laptop, phone, then the three chips.
+const DEPTHS = [1, 2.2, 3, 2.6, 3.4]
 
 export default function Hero() {
+  const reduce = useReducedMotion()
+  const fine = useFinePointer()
+  const layers = useRef<(HTMLDivElement | null)[]>([])
+  const sectionRef = useRef<HTMLElement>(null)
+  const parallax = fine && !reduce
+
+  const onMove = (e: React.MouseEvent) => {
+    const r = sectionRef.current?.getBoundingClientRect()
+    if (!parallax || !r) return
+    const nx = (e.clientX - r.left) / r.width - 0.5
+    const ny = (e.clientY - r.top) / r.height - 0.5
+    layers.current.forEach((el, i) => {
+      if (!el) return
+      const d = DEPTHS[i]
+      el.style.transition = `transform .8s ${E}`
+      el.style.transform = `translate(${nx * d * -14}px, ${ny * d * -10}px)` + (d === 1 ? ` rotateY(${nx * 8}deg) rotateX(${ny * -6}deg)` : '')
+    })
+  }
+  const onLeave = () =>
+    layers.current.forEach((el) => {
+      if (el) el.style.transform = 'none'
+    })
+  const layer = (i: number) => (el: HTMLDivElement | null) => {
+    layers.current[i] = el
+  }
+
+  const [c1, c2, c3] = hero.chips
+
   return (
-    <section id="top" className="relative overflow-x-clip gutter pb-16 pt-12 md:pb-24 md:pt-16">
-      {/* Colour blobs behind the hero. Decorative only. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden" style={{ opacity: 'var(--blob-o)' }}>
-        <div className="absolute -left-24 top-10 h-[340px] w-[340px] rounded-full bg-sun/60 blur-[90px] sm:h-[460px] sm:w-[460px]" />
-        <div className="absolute right-[-120px] top-[-60px] h-[380px] w-[380px] rounded-full bg-secondary/40 blur-[100px] sm:h-[520px] sm:w-[520px]" />
-        <div className="absolute bottom-[-80px] left-1/3 h-[320px] w-[320px] rounded-full bg-accent/35 blur-[100px] sm:h-[440px] sm:w-[440px]" />
-        <div className="absolute bottom-20 right-1/4 h-[260px] w-[260px] rounded-full bg-primary/35 blur-[90px]" />
-      </div>
-
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+    <section id="top" ref={sectionRef} onMouseMove={onMove} onMouseLeave={onLeave} className="wrap pt-[clamp(48px,7vw,96px)]">
+      <div className="grid items-center gap-x-14 gap-y-16 [grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))]">
         <div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="mb-7 flex flex-wrap items-center gap-3"
-          >
-            <span className="sticker -rotate-3 bg-mint">
-              <span className="h-2 w-2 rounded-full bg-ink motion-safe:animate-pulse" />
-              Open for new projects
+          <Fade i={0} className="flex flex-wrap items-center gap-2.5 font-mono text-[12px] uppercase tracking-[.08em]">
+            <span className="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-[7px]">
+              <span className="h-2 w-2 rounded-full bg-ok animate-pulse-ring" />
+              {hero.status}
             </span>
-            <span className="sticker rotate-2 bg-base-100 text-base-content">
-              <MapPin className="h-3.5 w-3.5" /> Winnipeg, MB
-            </span>
-          </motion.div>
+            <span className="rounded-full border border-line px-3 py-[7px] text-muted-2">{contact.city}</span>
+          </Fade>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.05, ease }}
-            className="font-display text-[clamp(36px,5vw,66px)] font-extrabold leading-[1.04] tracking-[-0.04em]"
-          >
-            Websites as good as <Mark color="orange">the work</Mark> <Mark color="sun">you do.</Mark>
-          </motion.h1>
+          <h1 className="mt-7 flex flex-wrap gap-x-[.24em] text-[clamp(44px,6.2vw,92px)] font-bold leading-[.98] tracking-[-.05em]">
+            {hero.headline.map((w, i) => (
+              <span key={i} className={`inline-block overflow-hidden pb-[.1em] ${w.accent ? 'pr-[.08em]' : ''}`}>
+                <motion.span
+                  className={`inline-block ${w.accent ? 'serif-accent' : ''} ${w.accent === 'orange' ? 'text-accent-serif' : ''}`}
+                  initial={reduce ? false : { y: '110%', rotate: 4 }}
+                  animate={{ y: 0, rotate: 0 }}
+                  transition={{ duration: 1.1, delay: 0.1 + i * 0.08, ease: EASE }}
+                >
+                  {w.text}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.12, ease }}
-            className="mt-7 max-w-[34rem] text-[clamp(17px,1.5vw,19.5px)] leading-relaxed text-muted"
-          >
-            I design and build fast, modern websites for Winnipeg trades, churches and small businesses. You see a free preview of your
-            homepage before you spend a dollar.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease }}
-            className="mt-9 flex flex-wrap gap-4"
-          >
-            <Button href="#contact" arrow>
-              Get your free preview
-            </Button>
-            <Button href="#work" variant="ghost">
-              See my work
-            </Button>
-          </motion.div>
-
-          <p className="mt-6 text-[15px] text-muted">
-            Or text{' '}
-            <a
-              href={`sms:${contact.phoneHref}`}
-              className="font-bold text-base-content underline decoration-secondary decoration-[3px] underline-offset-4"
-            >
-              {contact.phoneDisplay}
-            </a>
-          </p>
+          <Fade i={1}>
+            <p className="mt-7 max-w-[34em] text-[clamp(17px,1.5vw,20px)] leading-[1.55] text-muted [text-wrap:pretty]">{hero.lead}</p>
+          </Fade>
+          <Fade i={2} className="mt-9 flex flex-wrap items-center gap-3">
+            <MagneticLink href="#contact" className="cta cta-primary">
+              {hero.primaryCta} <span aria-hidden>→</span>
+            </MagneticLink>
+            <MagneticLink href="#work" className="cta cta-outline">
+              {hero.secondaryCta}
+            </MagneticLink>
+          </Fade>
+          <Fade i={3}>
+            <p className="mt-[22px] text-[15px] text-muted-2">
+              {hero.orText}{' '}
+              <a href={`sms:${contact.phoneHref}`} className="border-b-2 border-accent pb-px font-bold text-fg hover:text-accent-text">
+                {contact.phoneDisplay}
+              </a>
+            </p>
+          </Fade>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.15, ease }}
-          className="relative mx-auto w-full max-w-[620px] pb-12 pt-28 sm:pt-6"
-        >
-          <div className="relative ml-auto w-[88%]">
+        {/* Stage: padding 40 / 56, perspective for the laptop's tilt. */}
+        <div className="relative pb-14 pt-10 [perspective:1400px] max-[399px]:pb-24 max-[359px]:pb-[190px]">
+          <div ref={layer(0)} className="relative ml-auto w-[90%] will-change-transform">
             <Laptop />
-            {/* Narrow phones: the title bar is too short for both, so "Live" moves to the
-                laptop's bottom corner, clear of the URL bar. */}
-            <span className="sticker absolute -bottom-3 -right-1 z-10 -rotate-6 gap-1 bg-secondary px-2 py-0.5 text-[11px] min-[400px]:hidden">
-              <Sparkles className="h-3 w-3" /> Live
-            </span>
           </div>
-          <div className="absolute -bottom-3 left-0 motion-safe:animate-float sm:-bottom-6">
-            <Phone_ />
+          <div ref={layer(1)} className="absolute bottom-0 left-0 will-change-transform">
+            <PhoneMock />
           </div>
-          <Chip
-            className="absolute -right-2 top-[-26px] hidden motion-safe:animate-float-slow sm:flex"
-            iconBg="bg-primary"
-            icon={<BellRing className="h-4 w-4" />}
-            title="New quote request"
-            sub="Sent from your website"
-          />
-          <Chip
-            className="absolute -right-4 bottom-16 hidden motion-safe:animate-float sm:flex"
-            iconBg="bg-accent"
-            icon={<MapPin className="h-4 w-4" />}
-            title="Google Business Profile"
-            sub="Set up and on the map"
-          />
-          <Chip
-            className="absolute bottom-[-30px] right-10 hidden motion-safe:animate-float-slow md:flex"
-            iconBg="bg-mint"
-            icon={<CheckCircle2 className="h-4 w-4" />}
-            title="Domain in your name"
-            sub="yourbusiness.ca"
-          />
-        </motion.div>
+          <div ref={layer(2)} className="absolute right-[-8px] top-0 hidden will-change-transform sm:block">
+            <Chip i={0} iconClass="bg-accent text-ink" icon={<Mail className="h-4 w-4" />} title={c1.title} sub={c1.sub} />
+          </div>
+          <div ref={layer(3)} className="absolute bottom-[110px] right-[-20px] hidden will-change-transform sm:block">
+            <Chip i={1} iconClass="bg-ink text-accent" icon={<MapPin className="h-4 w-4" />} title={c2.title} sub={c2.sub} />
+          </div>
+          <div ref={layer(4)} className="absolute bottom-1 right-14 hidden will-change-transform sm:block">
+            <Chip i={2} iconClass="bg-ok-bg text-ok-fg" icon={<Check className="h-4 w-4" strokeWidth={3} />} title={c3.title} sub={c3.sub} mono />
+          </div>
+        </div>
       </div>
-      <p className="relative mx-auto mt-14 max-w-6xl text-[13px] text-muted">
-        Laptop: graceplacewpg.ca, built by me. Phone and notifications: an example of what your site can do.
-      </p>
+      <p className="mt-10 text-[13px] text-muted-3">{hero.caption}</p>
     </section>
   )
 }
