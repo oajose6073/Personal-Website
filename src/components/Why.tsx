@@ -1,70 +1,54 @@
-// Bento grid adapted from "bento grid 01" by avanishverma4 on 21st.dev
-// (https://21st.dev/@avanishverma4/components/bento-grid-01): same 6-column layout
-// and looping micro-animations, rewritten for Olamilekan's offer and palette.
-import { useEffect, useState } from 'react'
+// Bento grid originally adapted from "bento grid 01" by avanishverma4 on 21st.dev
+// (https://21st.dev/@avanishverma4/components/bento-grid-01): 6-column layout and looping
+// micro-animations, restyled to the v3 editorial design.
+import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Bot, KeyRound, MapPin, MessageSquareText, Phone, Smartphone } from 'lucide-react'
-import { Mark, SectionHeading } from './ui'
+import { Phone } from 'lucide-react'
+import { sections, why } from '../content'
+import { EASE, Reveal, SPRING, useTick } from '../motion'
+import { SectionHeading } from './ui'
 
-/** Steps through 0..n-1. With reduced motion it holds on the last step, so everything is shown. */
-function useTick(ms: number, n: number) {
-  const reduce = useReducedMotion()
-  const [i, setI] = useState(n - 1)
-  useEffect(() => {
-    if (reduce) {
-      setI(n - 1)
-      return
-    }
-    const id = setInterval(() => setI((v) => (v + 1) % n), ms)
-    return () => clearInterval(id)
-  }, [ms, n, reduce])
-  return i
-}
+const card = 'flex flex-col rounded-3xl p-[clamp(24px,3vw,36px)]'
 
-function Card({ className = '', children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`brut lift relative flex flex-col overflow-hidden rounded-[24px] bg-base-100 p-6 sm:p-7 ${className}`}>{children}</div>
-}
-
-function Label({ icon, iconBg, title, body }: { icon: React.ReactNode; iconBg: string; title: string; body: string }) {
+function Text({ title, body, bodyClass = 'text-muted' }: { title: string; body: string; bodyClass?: string }) {
   return (
-    <div className="relative mt-auto pt-5">
-      <h3 className="flex items-center gap-2.5 font-display text-[18px] font-bold tracking-tight sm:text-[19px]">
-        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 border-line text-ink ${iconBg}`}>{icon}</span>
-        {title}
-      </h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
-    </div>
+    <>
+      <h3 className="text-[22px] font-bold tracking-[-.025em]">{title}</h3>
+      <p className={`mt-2 text-[15.5px] leading-[1.55] ${bodyClass}`}>{body}</p>
+    </>
   )
 }
 
-/** A page assembling itself, block by block. */
+/** A page assembling itself: 5 blocks, one step every 650ms over 9 steps. */
 function PreviewBuild() {
   const step = useTick(650, 9)
-  const blocks = [
-    'h-8 w-1/2 rounded-md bg-primary',
-    'h-2.5 w-4/5 rounded bg-base-content/30',
-    'h-2.5 w-3/5 rounded bg-base-content/20',
-    'h-8 w-28 rounded-full border-2 border-line bg-sun',
-    'grid grid-cols-3 gap-2',
+  const blocks: [string, ReactNode?][] = [
+    ['h-[30px] w-[55%] rounded-md bg-accent'],
+    ['h-[9px] w-[80%] rounded bg-[#5E574C]'],
+    ['h-[9px] w-[60%] rounded bg-panel-frame'],
+    ['h-[30px] w-[116px] rounded-full bg-cream'],
+    [
+      'grid grid-cols-3 gap-2',
+      ['bg-panel-frame', 'bg-[#4A443B]', 'bg-[#5E574C]'].map((c) => <div key={c} className={`h-[58px] rounded-md ${c}`} />),
+    ],
   ]
   return (
-    <div className="relative mx-auto w-full max-w-[360px] rounded-2xl border-2 border-line bg-base-200 p-4">
-      <div className="mb-3 flex gap-1.5">
-        <span className="h-2 w-2 rounded-full bg-secondary" />
-        <span className="h-2 w-2 rounded-full bg-sun" />
-        <span className="h-2 w-2 rounded-full bg-mint" />
+    <div aria-hidden className="w-full max-w-[380px] rounded-2xl border border-panel-frame bg-panel-raised p-4">
+      <div className="mb-3.5 flex gap-1.5">
+        {[0, 1, 2].map((k) => (
+          <span key={k} className="h-2 w-2 rounded-full bg-panel-frame" />
+        ))}
       </div>
-      <div className="flex min-h-[190px] flex-col gap-3">
-        {blocks.map((b, i) => (
+      <div className="flex min-h-[200px] flex-col gap-3">
+        {blocks.map(([cls, kids], i) => (
           <motion.div
             key={i}
             initial={false}
-            animate={{ opacity: step > i ? 1 : 0.2, y: step > i ? 0 : 6 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className={b}
+            animate={{ opacity: step > i ? 1 : 0.15, y: step > i ? 0 : 6 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className={cls}
           >
-            {i === 4 &&
-              ['bg-secondary/70', 'bg-accent/70', 'bg-mint/80'].map((c) => <div key={c} className={`h-14 rounded-md border-2 border-line ${c}`} />)}
+            {kids}
           </motion.div>
         ))}
       </div>
@@ -72,63 +56,46 @@ function PreviewBuild() {
   )
 }
 
-/** Chat bubbles for the optional AI assistant. */
-function Assistant() {
-  const step = useTick(1600, 4)
-  const msgs = [
-    { me: false, text: 'Do you move skid steers?' },
-    { me: true, text: 'Yes. What is the pickup address?' },
-    { me: false, text: '1200 Main St, today if possible' },
-  ]
+/** Domain pill with a pulsing dot, and an ink stamp that pops in every 3.2s. */
+function Ownership() {
+  const reduce = useReducedMotion()
+  const pop = useTick(3200, 1000, 0)
   return (
-    // Every bubble stays in the layout and only fades, so the card never changes height
-    // (a changing height shifted every section below it while the page scrolled).
-    <div className="flex h-full min-h-[170px] flex-col justify-end gap-2">
-      {msgs.map((m, i) => {
-        const shown = i < Math.max(1, step)
-        return (
-          <motion.div
-            key={i}
-            initial={false}
-            animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 10, scale: shown ? 1 : 0.97 }}
-            transition={{ duration: 0.35 }}
-            aria-hidden={!shown}
-            className={`max-w-[80%] rounded-2xl border-2 border-line px-3.5 py-2 text-[13.5px] font-medium ${
-              m.me ? 'self-end rounded-br-md bg-secondary text-ink' : 'self-start rounded-bl-md bg-base-200'
-            }`}
-          >
-            {m.text}
-          </motion.div>
-        )
-      })}
-      <motion.div
-        initial={false}
-        animate={{ opacity: step === 3 ? 1 : 0 }}
-        className="self-center rounded-full border-2 border-line bg-mint px-3 py-1 text-[12px] font-bold text-ink"
+    <div className="flex min-h-[140px] flex-1 flex-col items-center justify-center gap-3 pb-5">
+      <div className="flex items-center gap-2.5 rounded-xl border border-line bg-paper px-4 py-2.5 font-mono text-[14px] font-medium">
+        <span className="h-[9px] w-[9px] rounded-full bg-ok animate-pulse-ring" />
+        {why.own.domain}
+      </div>
+      <motion.span
+        key={pop}
+        initial={reduce ? false : { scale: 1.25, rotate: -6, opacity: 0 }}
+        animate={{ scale: 1, rotate: -3, opacity: 1 }}
+        transition={{ duration: 0.6, ease: SPRING }}
+        className="rounded-full bg-fg px-3 py-[5px] text-[12px] font-semibold text-paper"
       >
-        Job details texted to you
-      </motion.div>
+        {why.own.stamp}
+      </motion.span>
     </div>
   )
 }
 
-/** A phone with a pulsing tap to call button. */
+/** Orange call button with three ripples (1 to 2.4, 2.4s, staggered 800ms). */
 function TapToCall() {
   const reduce = useReducedMotion()
   return (
-    <div className="flex min-h-[130px] items-center justify-center">
-      <div className="relative">
+    <div className="grid min-h-[140px] flex-1 place-items-center pb-5">
+      <div className="relative h-[60px] w-[60px]">
         {!reduce &&
           [0, 1, 2].map((k) => (
             <motion.span
               key={k}
-              className="absolute inset-0 rounded-full border-2 border-primary"
+              className="absolute inset-0 rounded-full border-2 border-accent"
               initial={{ scale: 1, opacity: 0.8 }}
               animate={{ scale: 2.4, opacity: 0 }}
-              transition={{ duration: 2.4, repeat: Infinity, delay: k * 0.8, ease: 'easeOut' }}
+              transition={{ duration: 2.4, delay: k * 0.8, repeat: Infinity, ease: 'easeOut' }}
             />
           ))}
-        <span className="relative grid h-14 w-14 place-items-center rounded-full border-2 border-line bg-primary text-ink shadow-hard-sm">
+        <span className="relative grid h-[60px] w-[60px] place-items-center rounded-full bg-accent text-ink">
           <Phone className="h-6 w-6" />
         </span>
       </div>
@@ -136,91 +103,94 @@ function TapToCall() {
   )
 }
 
-/** A domain that belongs to the client. */
-function Ownership() {
+/** Chat bubbles appear one by one every 1.6s and loop. All stay in the layout so the card never changes height. */
+function Assistant() {
+  const step = useTick(1600, 4)
+  const msgs = why.assistant.chat
+  const shown = (i: number) => i < Math.max(1, step)
   return (
-    <div className="flex min-h-[130px] flex-col items-center justify-center gap-3">
-      <div className="flex items-center gap-2 rounded-xl border-2 border-line bg-base-200 px-4 py-2.5 font-mono text-[14px] font-semibold">
-        <span className="h-2.5 w-2.5 rounded-full border border-line bg-mint" /> yourbusiness.ca
-      </div>
-      <span className="-rotate-2 rounded-full border-2 border-line bg-sun px-3 py-1 text-[12px] font-bold text-ink">Registered to: you</span>
+    <div className="flex min-h-[180px] flex-col justify-end gap-2 pb-6">
+      {msgs.map((m, i) => (
+        <motion.div
+          key={i}
+          initial={false}
+          animate={{ opacity: shown(i) ? 1 : 0, y: shown(i) ? 0 : 10, scale: shown(i) ? 1 : 0.97 }}
+          transition={{ duration: 0.35, ease: EASE }}
+          aria-hidden={!shown(i)}
+          className={`max-w-[80%] px-3.5 py-[9px] text-[14px] font-medium ${
+            i % 2 ? 'self-end rounded-[16px_16px_4px_16px] bg-accent text-ink' : 'self-start rounded-[16px_16px_16px_4px] bg-paper'
+          }`}
+        >
+          {m}
+        </motion.div>
+      ))}
+      <motion.div
+        initial={false}
+        animate={{ opacity: step === 3 ? 1 : 0, y: step === 3 ? 0 : 10, scale: step === 3 ? 1 : 0.97 }}
+        transition={{ duration: 0.35, ease: EASE }}
+        aria-hidden={step !== 3}
+        className="self-center rounded-full bg-ok-bg px-3 py-[5px] text-[12px] font-bold text-ok-fg"
+      >
+        {why.assistant.done}
+      </motion.div>
     </div>
   )
 }
 
-/** Winnipeg pin. */
-function Local() {
+/** Mini map with an ink pin that bobs 7px every 2s. Fixed colours: it sits on the orange card. */
+function LocalMap() {
   const reduce = useReducedMotion()
   return (
-    <div className="flex min-h-[130px] items-center justify-center">
-      <div className="relative h-24 w-full max-w-[260px] overflow-hidden rounded-2xl border-2 border-line bg-base-200">
-        <svg viewBox="0 0 260 96" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
-          <path d="M0 62 C60 50 90 70 140 58 S220 40 260 48" className="stroke-accent" strokeWidth="6" fill="none" />
-          <path d="M120 0 L128 96 M40 0 L70 96 M200 0 L180 96 M0 30 L260 22 M0 80 L260 86" className="stroke-base-content/15" strokeWidth="1.5" />
-        </svg>
-        <motion.div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full"
-          animate={reduce ? undefined : { y: [0, -5, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <MapPin className="h-8 w-8 fill-secondary text-base-content" />
-        </motion.div>
-        <span className="absolute bottom-2 left-3 rounded bg-base-100 px-1.5 text-[11px] font-bold">Winnipeg</span>
-      </div>
+    <div className="relative mb-6 min-h-[150px] flex-1 overflow-hidden rounded-[14px] bg-[#F7D9C8]">
+      <svg viewBox="0 0 260 120" preserveAspectRatio="xMidYMid slice" aria-hidden className="absolute inset-0 h-full w-full">
+        <path d="M0 78 C60 62 90 90 140 74 S220 52 260 62" stroke="#17140F" strokeOpacity=".75" strokeWidth="5" fill="none" />
+        <path d="M120 0 L128 120 M40 0 L70 120 M200 0 L180 120 M0 34 L260 26 M0 104 L260 110" stroke="#17140F" strokeOpacity=".15" strokeWidth="1.5" />
+      </svg>
+      <motion.div
+        aria-hidden
+        className="absolute left-1/2 top-[44%] -ml-[11px] -mt-[22px]"
+        animate={reduce ? undefined : { y: [0, -7, 0] }}
+        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        <div className="h-[22px] w-[22px] -rotate-45 rounded-[50%_50%_50%_0] bg-ink shadow-[0_0_0_4px_rgba(23,20,15,.12)]" />
+      </motion.div>
+      <span className="absolute bottom-2.5 left-3 rounded-[5px] bg-white px-[7px] py-0.5 text-[11px] font-bold text-ink">{why.local.pin}</span>
     </div>
   )
 }
 
 export default function Why() {
   return (
-    <section id="why" className="gutter py-20 md:py-24">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Why work with me"
-          fill="blue"
-          tilt={2}
-          title={
-            <>
-              Built for people who would rather <Mark color="mint">be on the job.</Mark>
-            </>
-          }
-          intro="You run the business. I handle the website, from the first preview to every change after, and you deal with me directly."
-        />
+    <section id="why" className="wrap section-gap">
+      <SectionHeading s={sections.why} size="h2-68" />
 
-        <div className="mt-14 grid auto-rows-auto grid-cols-1 gap-6 md:grid-cols-6">
-          <Card className="md:col-span-3 md:row-span-2">
-            <div className="flex flex-1 items-center justify-center py-4">
-              <PreviewBuild />
-            </div>
-            <Label
-              iconBg="bg-primary"
-              icon={<Smartphone className="h-4 w-4" />}
-              title="See it before you pay"
-              body="I build a preview of your homepage for free, with your real services and phone number. If you do not like it, you have lost nothing."
-            />
-          </Card>
-          <Card className="md:col-span-3">
-            <Ownership />
-            <Label iconBg="bg-mint" icon={<KeyRound className="h-4 w-4" />} title="You own it" body="The domain is registered in your name, so the site stays yours no matter what." />
-          </Card>
-          <Card className="md:col-span-3">
-            <TapToCall />
-            <Label iconBg="bg-secondary" icon={<Phone className="h-4 w-4" />} title="Built for phones" body="A tap to call button and a quote form that sends requests to your email." />
-          </Card>
-          <Card className="md:col-span-4">
-            <Assistant />
-            <Label
-              iconBg="bg-accent"
-              icon={<Bot className="h-4 w-4" />}
-              title="An assistant that answers at 2 a.m."
-              body="Optional. It answers common questions, collects the customer's details and texts you the job. You decide what it says."
-            />
-          </Card>
-          <Card className="md:col-span-2">
-            <Local />
-            <Label iconBg="bg-sun" icon={<MessageSquareText className="h-4 w-4" />} title="Local and direct" body="Based in Winnipeg. You text me, not a ticket system." />
-          </Card>
-        </div>
+      <div className="mt-14 grid grid-cols-1 gap-4 min-[900px]:grid-cols-6">
+        <Reveal className={`${card} overflow-hidden bg-panel text-cream min-[900px]:col-span-3 min-[900px]:row-span-2`}>
+          <div className="grid flex-1 place-items-center pb-7 pt-3">
+            <PreviewBuild />
+          </div>
+          <Text title={why.preview.title} body={why.preview.body} bodyClass="text-panel-muted" />
+        </Reveal>
+
+        <Reveal delay={80} className={`${card} border border-line bg-surface min-[900px]:col-span-3`}>
+          <Ownership />
+          <Text title={why.own.title} body={why.own.body} />
+        </Reveal>
+
+        <Reveal delay={160} className={`${card} border border-line bg-surface min-[900px]:col-span-3`}>
+          <TapToCall />
+          <Text title={why.phones.title} body={why.phones.body} />
+        </Reveal>
+
+        <Reveal className={`${card} border border-line bg-surface min-[900px]:col-span-4`}>
+          <Assistant />
+          <Text title={why.assistant.title} body={why.assistant.body} />
+        </Reveal>
+
+        <Reveal delay={80} className={`${card} bg-accent text-ink min-[900px]:col-span-2`}>
+          <LocalMap />
+          <Text title={why.local.title} body={why.local.body} bodyClass="font-medium" />
+        </Reveal>
       </div>
     </section>
   )
