@@ -2,7 +2,7 @@
 // (https://21st.dev/@avanishverma4/components/bento-grid-01): same 6-column layout
 // and looping micro-animations, rewritten for Olamilekan's offer and palette.
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Bot, KeyRound, MapPin, MessageSquareText, Phone, Smartphone } from 'lucide-react'
 import { Mark, SectionHeading } from './ui'
 
@@ -81,23 +81,26 @@ function Assistant() {
     { me: false, text: '1200 Main St, today if possible' },
   ]
   return (
+    // Every bubble stays in the layout and only fades, so the card never changes height
+    // (a changing height shifted every section below it while the page scrolled).
     <div className="flex h-full min-h-[170px] flex-col justify-end gap-2">
-      <AnimatePresence initial={false}>
-        {msgs.slice(0, Math.max(1, step)).map((m, i) => (
+      {msgs.map((m, i) => {
+        const shown = i < Math.max(1, step)
+        return (
           <motion.div
             key={i}
-            initial={{ opacity: 0, y: 10, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0 }}
+            initial={false}
+            animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 10, scale: shown ? 1 : 0.97 }}
             transition={{ duration: 0.35 }}
+            aria-hidden={!shown}
             className={`max-w-[80%] rounded-2xl border-2 border-line px-3.5 py-2 text-[13.5px] font-medium ${
               m.me ? 'self-end rounded-br-md bg-secondary text-ink' : 'self-start rounded-bl-md bg-base-200'
             }`}
           >
             {m.text}
           </motion.div>
-        ))}
-      </AnimatePresence>
+        )
+      })}
       <motion.div
         initial={false}
         animate={{ opacity: step === 3 ? 1 : 0 }}
@@ -170,7 +173,7 @@ function Local() {
 
 export default function Why() {
   return (
-    <section id="why" className="gutter scroll-mt-24 py-20 md:py-24">
+    <section id="why" className="gutter py-20 md:py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Why work with me"

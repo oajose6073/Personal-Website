@@ -8,7 +8,7 @@ const stepFills = ['bg-primary', 'bg-secondary', 'bg-accent']
 
 export function Process() {
   return (
-    <section id="process" className="gutter scroll-mt-24 py-20 md:py-24">
+    <section id="process" className="gutter py-20 md:py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="How it works"
@@ -40,7 +40,7 @@ export function Process() {
 
 export function Services() {
   return (
-    <section id="services" className="gutter scroll-mt-24 py-20 md:py-24">
+    <section id="services" className="gutter py-20 md:py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Services and pricing"
@@ -95,7 +95,7 @@ export function Services() {
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" className="gutter scroll-mt-24 py-20 md:py-24">
+    <section id="faq" className="gutter py-20 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.4fr]">
         <SectionHeading eyebrow="FAQ" fill="sun" title="Questions people ask" intro="Anything else, just text me." />
         <div className="grid gap-4">
@@ -140,7 +140,7 @@ export function Faq() {
 
 export function Contact() {
   return (
-    <section id="contact" className="gutter scroll-mt-24 py-20 md:py-24">
+    <section id="contact" className="gutter py-20 md:py-24">
       <div className="brut relative mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-secondary px-6 py-16 text-center text-ink sm:px-12 md:py-24">
         <div aria-hidden className="pointer-events-none absolute -left-14 -top-14 h-32 w-32 rounded-full sm:-left-16 sm:-top-16 sm:h-56 sm:w-56 border-2 border-ink bg-sun" />
         <div aria-hidden className="pointer-events-none absolute -bottom-16 -right-12 h-36 w-36 rounded-full sm:-bottom-20 sm:-right-10 sm:h-64 sm:w-64 border-2 border-ink bg-accent" />

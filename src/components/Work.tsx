@@ -109,7 +109,7 @@ function Kind({ children }: { children: React.ReactNode }) {
 export default function Work() {
   const [grace, words, prado] = projects
   return (
-    <section id="work" className="relative scroll-mt-24 pb-20 md:pb-24">
+    <section id="work" className="relative pb-20 md:pb-24">
       <Marquee />
       <div className="gutter pt-16 md:pt-20">
         <div className="mx-auto max-w-6xl">

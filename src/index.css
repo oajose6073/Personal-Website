@@ -3,7 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; overflow-x: clip; @apply bg-base-100; }
+  /* Anchor targets land below the sticky nav. --nav-h is measured in Nav.tsx. */
+  html {
+    scroll-behavior: smooth; overflow-x: clip; @apply bg-base-100;
+    scroll-padding-top: calc(var(--nav-h, 76px) + env(safe-area-inset-top, 0px) + 16px);
+  }
   body { @apply bg-base-100 text-base-content font-sans antialiased; overflow-x: clip; }
   ::selection { @apply bg-secondary text-ink; }
   :focus-visible { outline: 3px solid oklch(var(--a)); outline-offset: 3px; }
