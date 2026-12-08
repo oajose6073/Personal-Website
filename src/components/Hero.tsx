@@ -16,7 +16,14 @@ function Laptop() {
           <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
           <span className="h-2.5 w-2.5 rounded-full bg-sun" />
           <span className="h-2.5 w-2.5 rounded-full bg-mint" />
-          <span className="ml-3 truncate rounded-md bg-white/10 px-3 py-0.5 text-[11px] text-white/75">graceplacewpg.ca</span>
+          {/* The URL is centred in its own slot and "Live" sits at the end of the same row,
+              so the sticker can never cover the URL and the phone mockup stays clear of it. */}
+          <span className="flex min-w-0 flex-1 justify-end px-2 sm:justify-center">
+            <span className="whitespace-nowrap rounded-md bg-white/10 px-2 py-0.5 text-[11px] text-white/75 sm:px-3">graceplacewpg.ca</span>
+          </span>
+          <span className="sticker hidden shrink-0 -rotate-6 gap-1 bg-secondary px-2 py-0 text-[11px] min-[400px]:inline-flex">
+            <Sparkles className="h-3 w-3" /> Live
+          </span>
         </div>
         <img
           src={graceplace}
@@ -154,10 +161,12 @@ export default function Hero() {
           className="relative mx-auto w-full max-w-[620px] pb-12 pt-28 sm:pt-6"
         >
           <div className="relative ml-auto w-[88%]">
-            <span className="sticker absolute -top-4 left-[35%] z-20 rotate-[-6deg] bg-secondary">
-              <Sparkles className="h-3.5 w-3.5" /> Live and in use
-            </span>
             <Laptop />
+            {/* Narrow phones: the title bar is too short for both, so "Live" moves to the
+                laptop's bottom corner, clear of the URL bar. */}
+            <span className="sticker absolute -bottom-3 -right-1 z-10 -rotate-6 gap-1 bg-secondary px-2 py-0.5 text-[11px] min-[400px]:hidden">
+              <Sparkles className="h-3 w-3" /> Live
+            </span>
           </div>
           <div className="absolute -bottom-3 left-0 motion-safe:animate-float sm:-bottom-6">
             <Phone_ />
