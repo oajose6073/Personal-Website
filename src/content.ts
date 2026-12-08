@@ -29,7 +29,7 @@ export const credentials = [
   },
   {
     title: 'Shipped for real clients',
-    body: 'GracePlace Winnipeg, GracePlace Words and RG Prado Appliance Service, all live and in use.',
+    body: 'GracePlace Winnipeg, GracePlace Words and RG Prado Appliance Service, all live on the web.',
   },
   {
     title: 'I found my first client with my own tool',
