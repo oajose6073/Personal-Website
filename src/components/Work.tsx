@@ -1,197 +1,228 @@
-import { ArrowUpRight, Check, Lock, Search, Star } from 'lucide-react'
-import { Mark, SectionHeading } from './ui'
-import { projects, trades } from '../content'
+import { useEffect, useRef } from 'react'
+import { motion, useAnimationFrame, useReducedMotion } from 'framer-motion'
+import { Check, Lock, Search, Sparkle } from 'lucide-react'
+import { projects, sections, trades, work } from '../content'
+import { ClipReveal, EASE, Reveal, useTick } from '../motion'
+import { Badge, MagneticLink, SectionHeading } from './ui'
 import graceplace from '../assets/graceplace.jpg'
 
+/** 45s per loop; scroll velocity speeds it up to about 11x, easing back 140ms after scrolling stops. */
 function Marquee() {
-  const row = [...trades, ...trades]
+  const track = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const x = useRef(0)
+  const boost = useRef(1)
+
+  useEffect(() => {
+    if (reduce) return
+    let lastY = window.scrollY
+    let timer = 0
+    const onScroll = () => {
+      const v = Math.abs(window.scrollY - lastY)
+      lastY = window.scrollY
+      boost.current = 1 + Math.min(v, 60) / 6
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => (boost.current = 1), 140)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(timer)
+    }
+  }, [reduce])
+
+  useAnimationFrame((_, delta) => {
+    const el = track.current
+    if (!el || reduce) return
+    const half = el.scrollWidth / 2
+    x.current -= (half / 45000) * delta * boost.current
+    if (x.current <= -half) x.current += half
+    el.style.transform = `translateX(${x.current}px)`
+  })
+
+  const row = (hidden: boolean) => (
+    <div aria-hidden={hidden || undefined} className="flex items-center gap-[clamp(24px,3vw,44px)] pr-[clamp(24px,3vw,44px)]">
+      {trades.map((t, i) => (
+        <span key={t} className="flex items-center gap-[clamp(24px,3vw,44px)]">
+          <span className={i % 2 ? 'serif-accent' : ''}>{t}</span>
+          <Sparkle aria-hidden className="h-[.4em] w-[.4em] fill-accent text-accent" />
+        </span>
+      ))}
+    </div>
+  )
+
   return (
-    <div className="overflow-x-clip py-6">
-      <div className="-mx-4 -rotate-[1.5deg] border-y-2 border-line bg-secondary py-4 text-ink">
-        <div className="flex w-max animate-marquee gap-8 motion-reduce:animate-none">
-          {row.map((t, i) => (
-            <span key={i} aria-hidden={i >= trades.length} className="flex items-center gap-8 font-display text-[20px] font-bold tracking-tight sm:text-[24px]">
-              {t}
-              <Star className="h-5 w-5 fill-ink" />
-            </span>
-          ))}
-        </div>
+    <div role="group" aria-label={work.marqueeLabel} className="overflow-hidden border-y border-line py-[clamp(24px,3.5vw,40px)]">
+      <div ref={track} className="flex w-max whitespace-nowrap text-[clamp(40px,6vw,84px)] font-bold leading-none tracking-[-.04em]">
+        {row(false)}
+        {row(true)}
       </div>
     </div>
   )
 }
 
-/** Feature pills that sit on a saturated card. Ink on a fixed fill, so AA in both themes. */
-function Tags({ items }: { items: string[] }) {
+function Meta({ n, kind, tone }: { n: number; kind: string; tone: 'surface' | 'panel' | 'accent' }) {
+  const mono = { surface: 'text-muted-3', panel: 'text-panel-mono', accent: '' }[tone]
+  const pill = { surface: 'border-line-strong text-muted', panel: 'border-panel-frame text-[#D9D2C5]', accent: 'border-ink' }[tone]
   return (
-    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Features">
-      {items.map((f) => (
-        <li key={f} className="rounded-full border-2 border-ink bg-white/45 px-3 py-0.5 text-[12.5px] font-semibold text-ink">
-          {f}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** The tech stack as small dark tags. */
-function Stack({ items }: { items: string[] }) {
-  return (
-    <div className="mt-5">
-      <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.14em]">Built with</p>
-      <ul className="flex flex-wrap gap-1.5" aria-label="Built with">
-        {items.map((t) => (
-          <li key={t} className="rounded-md bg-ink px-2 py-0.5 font-mono text-[11.5px] font-medium text-white">
-            {t}
-          </li>
-        ))}
-      </ul>
+    <div className="flex items-center gap-2.5 text-[13px] font-semibold">
+      <span className={`font-mono font-medium ${mono}`}>
+        0{n} / 0{projects.length}
+      </span>
+      <span className={`rounded-full border px-3 py-[5px] ${pill}`}>{kind}</span>
     </div>
   )
 }
 
-function VisitLink({ url, label }: { url: string; label: string }) {
+function BuiltWith({ items, label, value }: { items: string[]; label: string; value: string }) {
   return (
-    <a
-      href={url}
-      className="group mt-6 inline-flex items-center gap-1.5 self-start rounded-full border-2 border-ink bg-ink px-4 py-2 font-display text-[14px] font-bold text-white transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
-    >
-      {label}
-      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-    </a>
+    <p className={`font-mono text-[12px] leading-[1.7] ${value}`}>
+      <span className={`uppercase tracking-[.1em] ${label}`}>{work.builtWith}</span>
+      {items.map((t) => ` · ${t}`).join('')}
+    </p>
   )
 }
 
-// An illustration of the app, not a screenshot. Fixed colours: it depicts the app's own UI.
-function AppPreview() {
-  const rows = [
-    { who: 'Sunday meeting', status: 'Pending review', tone: 'bg-amber-100 text-amber-900' },
-    { who: 'Wednesday prayer', status: 'Approved', tone: 'bg-emerald-100 text-emerald-900' },
-    { who: 'Sunday meeting', status: 'Approved', tone: 'bg-emerald-100 text-emerald-900' },
-  ]
+const h3 = 'mt-5 text-[clamp(28px,3vw,40px)] font-bold leading-[1.05] tracking-[-.035em]'
+
+// Illustration of the GracePlace Words app, not a screenshot. Its colours are its own UI, so fixed.
+function AppMock() {
+  const reduce = useReducedMotion()
+  const m = work.appMock
+  const pending = useTick(2600, 2, 0) === 0
   return (
-    <div className="rounded-2xl border-2 border-ink bg-[#f7f5f1] p-4 text-[#2a2520] shadow-[5px_5px_0_0_#15110E]">
-      <div className="flex items-center justify-between border-b border-black/10 pb-3 text-[12px]">
-        <span className="mr-2 font-semibold">GracePlace</span>
-        <span className="flex gap-2.5 whitespace-nowrap text-[11px] text-black/60">
-          <span>Feed</span>
-          <span className="font-semibold text-black/85">Review queue</span>
-          <span>Members</span>
+    <motion.div
+      className="rounded-[14px] bg-[#F7F5F1] p-4 text-[#2A2520] shadow-mock"
+      animate={reduce ? undefined : { y: [0, -12, 0], rotate: [-1.5, 0, -1.5] }}
+      transition={{ duration: 6.3, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <div className="flex justify-between gap-3 border-b border-black/[.08] pb-2.5 text-[12px]">
+        <b>{m.brand}</b>
+        <span className="whitespace-nowrap text-black/60">
+          {m.tabs[0]} · <b className="text-[#2A2520]">{m.tabs[1]}</b> · {m.tabs[2]}
         </span>
       </div>
-      <div className="mt-3 flex items-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-[12px] text-black/55">
-        <Search className="h-3.5 w-3.5" /> Search by name or date
+      <div className="mt-3 flex items-center gap-2 rounded-lg border border-black/[.08] bg-white px-3 py-2 text-[12px] text-black/60">
+        <Search className="h-3.5 w-3.5" /> {m.search}
       </div>
-      <div className="mt-3 grid gap-2">
-        {rows.map((r, i) => (
-          <div key={i} className="flex items-center justify-between gap-2 rounded-lg border border-black/[0.07] bg-white px-3 py-2.5">
-            <span>
-              <span className="block text-[12.5px] font-semibold">Word from {r.who}</span>
-              <span className="mt-1 block h-1.5 w-24 rounded bg-black/[0.07] sm:w-32" />
-            </span>
-            <span className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1 text-[10.5px] font-semibold ${r.tone}`}>{r.status}</span>
-          </div>
-        ))}
+      <div className="mt-2.5 grid gap-2">
+        {m.rows.map((r, i) => {
+          const isPending = i === 0 && pending
+          return (
+            <div key={i} className="flex items-center justify-between gap-2 rounded-lg bg-white px-3 py-2.5 text-[12.5px] font-semibold">
+              {r}
+              <motion.span
+                key={i === 0 ? String(pending) : 'fixed'}
+                initial={i === 0 && !reduce ? { scale: 0.85, opacity: 0.4 } : false}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.5, ease: EASE }}
+                className={`whitespace-nowrap rounded-full px-2 py-[3px] text-[10.5px] ${isPending ? 'bg-pending-bg text-pending-fg' : 'bg-ok-bg text-ok-fg'}`}
+              >
+                {isPending ? m.pending : m.approved}
+              </motion.span>
+            </div>
+          )
+        })}
       </div>
-      <div className="mt-3 flex items-center gap-2 text-[11px] text-black/60">
-        <Lock className="h-3 w-3" /> Invite only. Sign in with Google or an email link.
+      <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-black/60">
+        <Lock className="h-3 w-3" /> {m.lock}
       </div>
-    </div>
-  )
-}
-
-function Kind({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="inline-flex w-fit self-start -rotate-2 rounded-full border-2 border-ink bg-white px-3 py-0.5 text-[12.5px] font-bold text-ink">{children}</p>
+    </motion.div>
   )
 }
 
 export default function Work() {
   const [grace, words, prado] = projects
   return (
-    <section id="work" className="relative pb-20 md:pb-24">
+    <section id="work" className="pt-[clamp(64px,8vw,100px)]">
       <Marquee />
-      <div className="gutter pt-16 md:pt-20">
-        <div className="mx-auto max-w-6xl">
-          <SectionHeading
-            eyebrow="Selected work"
-            fill="orange"
-            title={
-              <>
-                Real sites, <Mark color="pink">live right now.</Mark>
-              </>
-            }
-            intro="A church website, a private app for the same church, and a site for a local trade. Every one of them is real, and built by me."
-          />
+      <div className="wrap pt-[clamp(80px,10vw,130px)]">
+        <SectionHeading s={sections.work} />
 
-          {/* GracePlace: orange */}
-          <article className="brut mt-14 overflow-hidden rounded-[28px] bg-primary text-ink">
-            <div className="grid lg:grid-cols-[1.25fr_1fr]">
-              <div className="border-b-2 border-ink p-5 sm:p-8 lg:border-b-0 lg:border-r-2">
+        {/* 01 GracePlace: white card, ink image half */}
+        <Reveal as="article" className="mt-16 grid overflow-hidden rounded-3xl border border-line bg-surface [grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))]">
+          <div className="grid place-items-center bg-panel p-[clamp(20px,3.5vw,40px)]">
+            <ClipReveal className="w-full overflow-hidden rounded-[10px]">
+              <div>
                 <img
                   src={graceplace}
                   alt="GracePlace Winnipeg homepage"
-                  className="w-full rounded-xl border-2 border-ink shadow-[5px_5px_0_0_#15110E] transition-transform duration-500 hover:-rotate-1 motion-reduce:transition-none motion-reduce:hover:rotate-0"
+                  className="block w-full transition-transform duration-[1200ms] ease-out [@media(hover:hover)]:hover:scale-[1.04]"
                   loading="lazy"
                   width={1283}
                   height={680}
                 />
               </div>
-              <div className="flex flex-col justify-center p-7 sm:p-10">
-                <Kind>{grace.kind}</Kind>
-                <h3 className="mt-4 font-display text-[clamp(24px,3vw,32px)] font-extrabold leading-tight tracking-tight">{grace.name}</h3>
-                <p className="mt-4 leading-relaxed">{grace.summary}</p>
-                <Tags items={grace.features} />
-                <Stack items={grace.stack} />
-                <VisitLink url={grace.url!} label={grace.urlLabel!} />
-              </div>
+            </ClipReveal>
+          </div>
+          <div className="flex flex-col justify-center p-[clamp(28px,4vw,52px)]">
+            <Meta n={1} kind={grace.kind} tone="surface" />
+            <h3 className={h3}>{grace.name}</h3>
+            <p className="mt-3.5 text-[16.5px] leading-[1.55] text-muted">{grace.summary}</p>
+            <ul aria-label="Features" className="mt-[22px] flex flex-wrap gap-2">
+              {grace.features.map((f) => (
+                <li key={f} className="rounded-full bg-paper px-3 py-[5px] text-[13px] font-medium">
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-[22px]">
+              <BuiltWith items={grace.stack} label="text-fg" value="text-muted-3" />
             </div>
-          </article>
+            <MagneticLink href={grace.url} className="pill-link mt-[26px] bg-fg text-paper hover:bg-accent hover:text-ink">
+              {grace.urlLabel} <span aria-hidden>↗</span>
+            </MagneticLink>
+          </div>
+        </Reveal>
 
-          {/* GracePlace Words: blue */}
-          <article className="brut mt-10 rounded-[28px] bg-accent p-7 text-ink sm:p-10">
-            <div className="grid gap-10 lg:grid-cols-[1fr_minmax(0,440px)] lg:items-center">
-              <div>
-                <Kind>{words.kind}</Kind>
-                <h3 className="mt-4 font-display text-[clamp(24px,3vw,32px)] font-extrabold leading-tight tracking-tight">{words.name}</h3>
-                <p className="mt-4 max-w-xl leading-relaxed">{words.summary}</p>
-                <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                  {words.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-[14.5px] font-medium">
-                      <Check className="h-4 w-4 shrink-0" strokeWidth={3} /> {f}
-                    </li>
-                  ))}
-                </ul>
-                <Stack items={words.stack} />
-              </div>
-              <div>
-                <AppPreview />
-                <p className="mt-3 text-[12.5px] font-medium">{words.note}</p>
-              </div>
+        {/* 02 GracePlace Words: ink card */}
+        <Reveal as="article" className="mt-6 grid items-center gap-x-16 gap-y-12 rounded-3xl bg-panel p-[clamp(28px,4vw,52px)] text-cream [grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))]">
+          <div>
+            <Meta n={2} kind={words.kind} tone="panel" />
+            <h3 className={h3}>{words.name}</h3>
+            <p className="mt-3.5 max-w-[34em] text-[16.5px] leading-[1.55] text-panel-muted">{words.summary}</p>
+            <ul className="mt-6 grid gap-x-5 gap-y-2.5 text-[15px] [grid-template-columns:repeat(auto-fit,minmax(200px,1fr))]">
+              {words.features.map((f) => (
+                <li key={f} className="flex gap-2.5">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={3} />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <BuiltWith items={words.stack} label="text-cream" value="text-panel-mono" />
             </div>
-          </article>
+          </div>
+          <div>
+            <AppMock />
+            <p className="mt-3.5 text-[13px] text-panel-mono">{words.note}</p>
+          </div>
+        </Reveal>
 
-          {/* RG Prado: yellow */}
-          <article className="brut relative mt-10 rounded-[28px] bg-sun p-7 text-ink sm:p-10">
-            {prado.badge && (
-              <span className="absolute -top-4 right-6 rotate-6 rounded-full border-2 border-ink bg-secondary px-3 py-1 text-[12.5px] font-bold text-ink shadow-[3px_3px_0_0_#15110E]">
-                {prado.badge}
-              </span>
-            )}
-            <div className="grid lg:grid-cols-2 lg:gap-12">
-              <div>
-                <Kind>{prado.kind}</Kind>
-                <h3 className="mt-4 font-display text-[clamp(24px,3vw,32px)] font-extrabold leading-tight tracking-tight">{prado.name}</h3>
-                <p className="mt-4 leading-relaxed">{prado.summary}</p>
-              </div>
-              <div className="flex flex-col lg:justify-end">
-                <Tags items={prado.features} />
-                <Stack items={prado.stack} />
-                <VisitLink url={prado.url!} label={prado.urlLabel!} />
-              </div>
+        {/* 03 RG Prado: orange card */}
+        <Reveal as="article" className="relative mt-6 grid items-end gap-x-16 gap-y-8 rounded-3xl bg-accent p-[clamp(28px,4vw,52px)] text-ink [grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))]">
+          {prado.badge && <Badge className="right-7 top-[-14px] px-3.5 py-[7px] text-[13px]">{prado.badge}</Badge>}
+          <div>
+            <Meta n={3} kind={prado.kind} tone="accent" />
+            <h3 className={h3}>{prado.name}</h3>
+            <p className="mt-3.5 max-w-[34em] text-[16.5px] font-medium leading-[1.55]">{prado.summary}</p>
+          </div>
+          <div className="flex flex-col">
+            <ul aria-label="Features" className="flex flex-wrap gap-2">
+              {prado.features.map((f) => (
+                <li key={f} className="rounded-full bg-white/40 px-3 py-[5px] text-[13px] font-semibold">
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-5">
+              <BuiltWith items={prado.stack} label="font-medium" value="" />
             </div>
-          </article>
-        </div>
+            <MagneticLink href={prado.url} className="pill-link mt-6 bg-ink text-cream hover:bg-white hover:text-ink">
+              {prado.urlLabel} <span aria-hidden>↗</span>
+            </MagneticLink>
+          </div>
+        </Reveal>
       </div>
     </section>
   )
