@@ -2,20 +2,19 @@ import { MotionConfig } from 'framer-motion'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Work from './components/Work'
-import Why from './components/Why'
 import About from './components/About'
+import Why from './components/Why'
+import CustomCursor from './components/CustomCursor'
 import { Contact, Faq, Footer, Process, Services } from './components/Sections'
-import { contact } from './content'
+import { banner } from './content'
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="grain relative min-h-screen">
-        <a
-          href="#contact"
-          className="block bg-neutral px-4 py-2.5 text-center text-[13.5px] font-semibold text-neutral-content underline-offset-4 hover:underline"
-        >
-          Free homepage preview for Winnipeg businesses. Text {contact.phoneDisplay}
+      <CustomCursor />
+      <div className="min-h-screen bg-paper">
+        <a href="#contact" className="block bg-ink px-5 py-2.5 text-center text-[13.5px] font-medium tracking-[.01em] text-cream hover:text-cream">
+          {banner} <span className="text-accent">→</span>
         </a>
         <Nav />
         <main>

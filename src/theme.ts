@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 // which reads the same localStorage key. Light is the default.
 export const STORAGE_KEY = 'theme'
 export const THEMES = { light: 'olaflash', dark: 'olanight' } as const
-const META_COLORS = { light: '#FFF7EA', dark: '#100C20' } as const
+const META_COLORS = { light: '#F5F2EC', dark: '#12100D' } as const
 const EVENT = 'themechange'
 
 export type Mode = keyof typeof THEMES

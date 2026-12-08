@@ -1,84 +1,61 @@
-import type { ReactNode } from 'react'
-import { ArrowRight } from 'lucide-react'
+import type { AnchorHTMLAttributes, ReactNode } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { eyebrowSeparator } from '../content'
+import { Reveal, useMagnetic } from '../motion'
 
-type ButtonProps = {
-  href: string
-  children: ReactNode
-  variant?: 'primary' | 'ghost' | 'dark'
-  className?: string
-  arrow?: boolean
-}
-
-export function Button({ href, children, variant = 'primary', className = '', arrow = false }: ButtonProps) {
-  const base =
-    'btn group h-12 min-h-12 whitespace-nowrap rounded-full px-6 text-[15px] font-bold brut lift hover:border-line'
-  const styles = {
-    primary: 'btn-primary hover:bg-primary',
-    ghost: 'bg-base-100 text-base-content hover:bg-base-200',
-    dark: 'bg-neutral text-neutral-content hover:bg-neutral',
-  }[variant]
+/** "01 · Selected work": mono, uppercase, accent colour. */
+export function Eyebrow({ n, children, className = '' }: { n: string; children: ReactNode; className?: string }) {
   return (
-    <a href={href} className={`${base} ${styles} ${className}`}>
-      {children}
-      {arrow && <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />}
-    </a>
-  )
-}
-
-const stickerFills = {
-  sun: 'bg-sun',
-  pink: 'bg-secondary',
-  orange: 'bg-primary',
-  blue: 'bg-accent',
-  mint: 'bg-mint',
-} as const
-
-export type Fill = keyof typeof stickerFills
-
-export function Eyebrow({ children, fill = 'sun', tilt = -2 }: { children: ReactNode; fill?: Fill; tilt?: number }) {
-  return (
-    <p className={`sticker mb-6 ${stickerFills[fill]}`} style={{ transform: `rotate(${tilt}deg)` }}>
-      {children}
+    <p className={`eyebrow ${className}`}>
+      {n} {eyebrowSeparator} {children}
     </p>
   )
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  intro,
-  fill,
-  tilt,
-}: {
-  eyebrow: string
-  title: ReactNode
-  intro?: ReactNode
-  fill?: Fill
-  tilt?: number
-}) {
+/** The serif italic phrase inside a heading. */
+export function Accent({ children, className = 'text-accent-serif' }: { children: ReactNode; className?: string }) {
+  return <span className={`serif-accent ${className}`}>{children}</span>
+}
+
+type Heading = { n: string; eyebrow: string; title: string; accent: string; intro?: string }
+
+/** Eyebrow and H2 on the left, intro on the right (stacks on narrow screens). */
+export function SectionHeading({ s, size = 'h2', tone = 'paper' }: { s: Heading; size?: 'h2' | 'h2-68'; tone?: 'paper' | 'panel' }) {
   return (
-    <div className="max-w-3xl">
-      <Eyebrow fill={fill} tilt={tilt}>
-        {eyebrow}
-      </Eyebrow>
-      <h2 className="font-display text-[clamp(30px,4.2vw,54px)] font-extrabold leading-[1.08] tracking-[-0.03em]">{title}</h2>
-      {intro && <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">{intro}</p>}
-    </div>
+    <Reveal className={s.intro ? 'split' : ''}>
+      <div>
+        <Eyebrow n={s.n} className={tone === 'panel' ? '!text-accent' : ''}>
+          {s.eyebrow}
+        </Eyebrow>
+        <h2 className={`${size} mt-[18px]`}>
+          {s.title} <Accent className={tone === 'panel' ? 'text-accent' : 'text-accent-serif'}>{s.accent}</Accent>
+        </h2>
+      </div>
+      {s.intro && <p className="max-w-[32em] text-[17px] leading-[1.55] text-muted">{s.intro}</p>}
+    </Reveal>
   )
 }
 
-/** Word(s) on a highlighter block. */
-export function Mark({ children, color = 'sun' }: { children: ReactNode; color?: Fill }) {
-  const vars: Record<Fill, string> = {
-    sun: 'rgb(var(--c-sun))',
-    pink: 'oklch(var(--s))',
-    orange: 'oklch(var(--p))',
-    blue: 'oklch(var(--a))',
-    mint: 'rgb(var(--c-mint))',
-  }
+/** A link with the magnetic hover. */
+export function MagneticLink({ className = '', children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { children: ReactNode }) {
+  const ref = useMagnetic<HTMLAnchorElement>()
   return (
-    <span className="marker" style={{ ['--marker' as string]: vars[color] }}>
+    <a ref={ref} className={className} {...rest}>
       {children}
-    </span>
+    </a>
+  )
+}
+
+/** The ink "My first client" / "Start here" badge, wobbling ±3° on a 3s loop. */
+export function Badge({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const reduce = useReducedMotion()
+  return (
+    <motion.span
+      className={`absolute rounded-full bg-ink font-semibold text-cream ${className}`}
+      animate={reduce ? undefined : { rotate: [-3, 3, -3] }}
+      transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      {children}
+    </motion.span>
   )
 }

@@ -18,7 +18,8 @@ export const education = [
   { title: 'Trades Certificate in Electrical Applications', school: 'MITT', when: '' },
 ]
 
-export const credentials = [
+// In a credential body, {126} marks a number that counts up when it scrolls into view.
+export const credentials: { title: string; body: string; link?: { label: string; href: string } }[] = [
   {
     title: 'Trained in the trades',
     body: 'Trades Certificate in Electrical Applications, MITT. I trained in a trade before I wrote code.',
@@ -30,10 +31,11 @@ export const credentials = [
   {
     title: 'Shipped for real clients',
     body: 'GracePlace Winnipeg, GracePlace Words and RG Prado Appliance Service, all live on the web.',
+    link: { label: 'See the work', href: '#work' },
   },
   {
     title: 'I found my first client with my own tool',
-    body: 'Prospect Finder, a Python tool using the Google Places API that found 126 Winnipeg businesses without a website. One became RG Prado.',
+    body: 'Prospect Finder, a Python tool using the Google Places API that found {126} Winnipeg businesses without a website. One became RG Prado.',
   },
 ]
 
@@ -92,7 +94,7 @@ export const services = [
     n: '01',
     tag: 'New website',
     title: 'A website for your business',
-    price: '$600',
+    price: { amount: 600, countUp: true },
     unit: 'to build',
     points: [
       'Mobile friendly site with your services and photos',
@@ -107,7 +109,7 @@ export const services = [
     n: '02',
     tag: 'Fix or refresh',
     title: 'Already have a site?',
-    price: 'from $250',
+    price: { prefix: 'from', amount: 250, countUp: false },
     unit: '',
     points: [
       'Broken booking pages and forms fixed',
@@ -122,7 +124,7 @@ export const services = [
     n: '03',
     tag: 'Care plan',
     title: 'Hosting and changes',
-    price: '$35',
+    price: { amount: 35, countUp: true },
     unit: 'per month',
     points: [
       'Hosting, domain renewal and backups',
@@ -175,3 +177,163 @@ export const faqs = [
     a: 'An optional add-on. It answers common questions on your site, collects a customer\'s details and texts you the job. You decide what it says, and anything it cannot answer comes straight to you.',
   },
 ]
+
+// Section headings. `n` is the eyebrow number; `accent` renders in the serif italic.
+// Eyebrows read "01 · Selected work": no dashes in visible text.
+export const eyebrowSeparator = '·'
+
+export const sections = {
+  work: {
+    n: '01',
+    eyebrow: 'Selected work',
+    title: 'Real sites,',
+    accent: 'live right now.',
+    intro: 'A church website, a private app for the same church, and a site for a local trade. Every one of them is real, and built by me.',
+  },
+  about: {
+    n: '02',
+    eyebrow: 'About me',
+    title: 'Trained in the trades.',
+    accent: 'Building for them now.',
+    intro: `I'm ${contact.name}, a web developer in ${contact.city}. I build websites for Winnipeg trades, churches and small businesses.`,
+  },
+  why: {
+    n: '03',
+    eyebrow: 'Why work with me',
+    title: 'Built for people who would rather',
+    accent: 'be on the job.',
+    intro: 'You run the business. I handle the website, from the first preview to every change after, and you deal with me directly.',
+  },
+  process: { n: '04', eyebrow: 'How it works', title: 'Three steps.', accent: 'No guesswork.' },
+  services: {
+    n: '05',
+    eyebrow: 'Services and pricing',
+    title: 'Clear prices.',
+    accent: 'No surprises.',
+    intro: 'Half up front and half when it goes live. Every build includes your first month of care.',
+  },
+  faq: {
+    n: '06',
+    eyebrow: 'FAQ',
+    title: 'Questions people',
+    accent: 'ask',
+    intro: { before: 'Anything else, just ', link: 'text me', after: '.' },
+  },
+}
+
+export const banner = `Free homepage preview for Winnipeg businesses. Text ${contact.phoneDisplay}`
+
+export const nav = {
+  links: [
+    { href: '#work', label: 'Work' },
+    { href: '#about', label: 'About' },
+    { href: '#why', label: 'Why me' },
+    { href: '#services', label: 'Services' },
+    { href: '#faq', label: 'FAQ' },
+  ],
+  cta: 'Text me',
+  darkModeLabel: 'Dark mode',
+}
+
+export const hero = {
+  status: 'Open for new projects',
+  // Split into words for the reveal. Words with `accent` render in the serif italic.
+  headline: [
+    { text: 'Websites' },
+    { text: 'as' },
+    { text: 'good' },
+    { text: 'as' },
+    { text: 'the work', accent: 'orange' },
+    { text: 'you do.', accent: 'ink' },
+  ] as { text: string; accent?: 'orange' | 'ink' }[],
+  lead: 'I design and build fast, modern websites for Winnipeg trades, churches and small businesses. You see a free preview of your homepage before you spend a dollar.',
+  primaryCta: 'Get your free preview',
+  secondaryCta: 'See my work',
+  orText: 'Or text',
+  liveLabel: 'Live',
+  laptopAlt: 'The GracePlace Winnipeg homepage, built by Olamilekan',
+  caption: 'Laptop: graceplacewpg.ca, built by me. Phone and notifications: an example of what your site can do.',
+  chips: [
+    { title: 'New quote request', sub: 'Sent from your website' },
+    { title: 'Google Business Profile', sub: 'Set up and on the map' },
+    { title: 'Domain in your name', sub: 'yourbusiness.ca' },
+  ],
+  // Illustration of an example client site inside the phone mockup.
+  samplePhone: {
+    business: 'Sample Plumbing Co.',
+    tagline: 'Drains, water heaters and repairs',
+    call: 'Call now',
+    services: ['Drain cleaning', 'Water heaters', 'Leak repair'],
+    form: 'Request a quote',
+    send: 'Send',
+  },
+}
+
+export const work = {
+  marqueeLabel: 'Who I build for',
+  builtWith: 'Built with',
+  // Illustration of the GracePlace Words app (not a screenshot).
+  appMock: {
+    brand: 'GracePlace',
+    tabs: ['Feed', 'Review queue', 'Members'],
+    search: 'Search by name or date',
+    rows: ['Word from Sunday meeting', 'Word from Wednesday prayer', 'Word from Sunday meeting'],
+    pending: 'Pending review',
+    approved: 'Approved',
+    lock: 'Invite only. Sign in with Google or an email link.',
+  },
+}
+
+export const educationLabel = 'EDU'
+export const portraitAlt = `Portrait of ${contact.name}`
+
+export const why = {
+  preview: {
+    title: 'See it before you pay',
+    body: 'I build a preview of your homepage for free, with your real services and phone number. If you do not like it, you have lost nothing.',
+  },
+  own: {
+    title: 'You own it',
+    body: 'The domain is registered in your name, so the site stays yours no matter what.',
+    domain: 'yourbusiness.ca',
+    stamp: 'Registered to: you',
+  },
+  phones: { title: 'Built for phones', body: 'A tap to call button and a quote form that sends requests to your email.' },
+  assistant: {
+    title: 'An assistant that answers at 2 a.m.',
+    body: "Optional. It answers common questions, collects the customer's details and texts you the job. You decide what it says.",
+    chat: ['Do you move skid steers?', 'Yes. What is the pickup address?', '1200 Main St, today if possible'],
+    done: 'Job details texted to you',
+  },
+  local: { title: 'Local and direct', body: 'Based in Winnipeg. You text me, not a ticket system.', pin: 'Winnipeg' },
+}
+
+export const startHere = 'Start here'
+
+export const contactPanel = {
+  title: 'Want to see',
+  accent: 'yours?',
+  lead: 'Text me your business name and I will send you a free preview of your homepage. No cost, no obligation.',
+  text: 'Text',
+  call: 'Call',
+  email: 'Email',
+}
+
+export const footer = {
+  tagline: `Web developer in ${contact.city}`,
+  links: [
+    { href: '#work', label: 'Work' },
+    { href: '#about', label: 'About' },
+    { href: '#services', label: 'Pricing' },
+    { href: '#contact', label: 'Contact' },
+    { href: contact.github, label: 'GitHub' },
+    { href: contact.linkedin, label: 'LinkedIn' },
+  ],
+  copyright: `© 2026 ${contact.name}`,
+}
+
+// Site-wide switches.
+export const settings = {
+  // The cream dot cursor from the v3 design. Fine pointers only, never with reduced motion.
+  customCursor: true,
+}
