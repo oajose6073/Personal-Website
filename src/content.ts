@@ -229,8 +229,6 @@ export const sections = {
   },
 }
 
-export const banner = `Free homepage preview for Winnipeg businesses. Text ${contact.phoneDisplay}`
-
 export const nav = {
   links: [
     { href: '#work', label: 'Work' },
