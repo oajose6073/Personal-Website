@@ -347,6 +347,6 @@ export const footer = {
 
 // Site-wide switches.
 export const settings = {
-  // The cream dot cursor from the v3 design. Fine pointers only, never with reduced motion.
-  customCursor: true,
+  // The v3 cream dot cursor was removed: the site uses the normal system cursor.
+  customCursor: false,
 }

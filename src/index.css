@@ -55,11 +55,6 @@
   }
 }
 
-/* Custom cursor: hide the system cursor only while ours is running. */
-@media (pointer: fine) {
-  html.has-cursor, html.has-cursor * { cursor: none !important; }
-}
-
 /* Scroll reveals never hide anything on paper. */
 @media print {
   [data-reveal], [data-clip] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
