@@ -174,17 +174,12 @@ export default function Hero() {
             <p className="mt-7 max-w-[34em] text-[clamp(17px,1.5vw,20px)] leading-[1.55] text-muted [text-wrap:pretty]">{hero.lead}</p>
           </Fade>
           <Fade i={2} className="mt-9 flex flex-wrap items-center gap-3">
-            <MagneticLink href="#work" className="cta cta-primary">
+            <MagneticLink href="#contact" className="cta cta-primary">
               {hero.primaryCta} <span aria-hidden>→</span>
             </MagneticLink>
-          </Fade>
-          <Fade i={3}>
-            <p className="mt-[22px] text-[15px] text-muted-2">
-              {hero.orText}{' '}
-              <a href={`sms:${contact.phoneHref}`} className="border-b-2 border-accent pb-px font-bold text-fg hover:text-accent-text">
-                {contact.phoneDisplay}
-              </a>
-            </p>
+            <MagneticLink href="#work" className="cta cta-outline">
+              {hero.secondaryCta}
+            </MagneticLink>
           </Fade>
         </div>
 
