@@ -78,21 +78,27 @@ export function Reveal({ as: Tag = 'div', delay = 0, children, ...rest }: Reveal
 
 /** Image unmask: clip-path inset(100% 0 0 0) to inset(0), 1.4s, while the image scales 1.25 to 1. */
 export function ClipReveal({ className = '', children }: { className?: string; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const armed = useArmed(ref, (el) => {
-    el.style.clipPath = 'inset(100% 0% 0% 0% round 14px)'
+  // The observer watches the outer box and the clip goes on the inner one: Chrome's
+  // IntersectionObserver applies a target's own clip-path, so a fully clipped target would
+  // never count as visible and would never be revealed.
+  const outer = useRef<HTMLDivElement>(null)
+  const inner = useRef<HTMLDivElement>(null)
+  const armed = useArmed(outer, () => {
+    if (inner.current) inner.current.style.clipPath = 'inset(100% 0% 0% 0% round 14px)'
   })
-  const inView = useInView(ref, { once: true, amount: 0.15 })
+  const inView = useInView(outer, { once: true, amount: 0.15 })
   useEffect(() => {
-    const el = ref.current
+    const el = inner.current
     if (!armed || !inView || !el) return
     animate(el, { clipPath: ['inset(100% 0% 0% 0% round 14px)', 'inset(0% 0% 0% 0% round 14px)'] }, { duration: 1.4, ease: EASE })
     const child = el.firstElementChild as HTMLElement | null
     if (child) animate(child, { scale: [1.25, 1] }, { duration: 1.6, ease: EASE })
   }, [armed, inView])
   return (
-    <div ref={ref} data-clip="" className={className}>
-      {children}
+    <div ref={outer} className={className}>
+      <div ref={inner} data-clip="" className="h-full w-full">
+        {children}
+      </div>
     </div>
   )
 }
