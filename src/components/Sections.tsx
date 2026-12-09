@@ -56,7 +56,7 @@ function ServiceCard({ s, i }: { s: (typeof services)[number]; i: number }) {
         <h3 className="mt-1.5 text-[22px] font-bold tracking-[-.025em]">{s.title}</h3>
         <p className="mt-6 flex items-baseline gap-2">
           <span className="text-[clamp(48px,5vw,64px)] font-bold leading-none tracking-[-.05em]">
-            {s.price.prefix && <span className="mr-[.25em] text-[.4em] font-semibold tracking-normal text-muted-2">{s.price.prefix}</span>}$
+            {s.price.prefix && <span className={`mr-[.25em] text-[.4em] font-semibold tracking-normal ${f ? '' : 'text-muted-2'}`}>{s.price.prefix}</span>}$
             {s.price.countUp ? <CountUp to={s.price.amount} /> : s.price.amount}
           </span>
           {s.unit && <span className={`text-[15px] ${f ? 'font-semibold' : 'text-muted-2'}`}>{s.unit}</span>}
