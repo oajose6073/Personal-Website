@@ -1,11 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useAnimationFrame, useReducedMotion } from 'framer-motion'
-import { Lock, Search, Sparkle } from 'lucide-react'
+import { Lock, Pause, Play, Search, Sparkle } from 'lucide-react'
 import { projects, sections, trades, work } from '../content'
 import { ClipReveal, EASE, Reveal, useTick } from '../motion'
 import { Badge, MagneticLink, SectionHeading } from './ui'
 import graceplace from '../assets/graceplace.jpg'
-import rgprado from '../assets/rgprado.jpg'
 
 /** 45s per loop; scroll velocity speeds it up to about 11x, easing back 140ms after scrolling stops. */
 function Marquee() {
@@ -133,7 +132,7 @@ function AppMock() {
 }
 
 /** A browser window with the site's address in its bar, framing a screenshot. */
-function BrowserFrame({ url, children }: { url: string; children: React.ReactNode }) {
+function BrowserFrame({ url, action, children }: { url: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="rounded-xl bg-device p-2 shadow-mock">
       <div className="flex items-center gap-1.5 px-1 pb-2 pt-0.5">
@@ -141,9 +140,72 @@ function BrowserFrame({ url, children }: { url: string; children: React.ReactNod
         <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-panel-frame" />
         <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-panel-frame" />
         <span className="ml-1 min-w-0 truncate rounded-md bg-[#2A251E] px-2.5 py-[3px] font-mono text-[11px] text-[#A39B8D]">{url}</span>
+        {action && <span className="ml-auto shrink-0">{action}</span>}
       </div>
       <div className="overflow-hidden rounded-md">{children}</div>
     </div>
+  )
+}
+
+/**
+ * The featured site's scroll recording. Plays only while on screen and pauses when it leaves;
+ * with reduced motion it never plays and shows only its poster. The button lets anyone pause it.
+ */
+function SiteVideo({ url }: { url: string }) {
+  const v = work.featuredVideo
+  const base = import.meta.env.BASE_URL
+  const ref = useRef<HTMLVideoElement>(null)
+  const reduce = useReducedMotion()
+  const [stopped, setStopped] = useState(false)
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    if (reduce || stopped) {
+      video.pause()
+      return
+    }
+    const io = new IntersectionObserver(
+      ([e]) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause()),
+      { threshold: 0.25 },
+    )
+    io.observe(video)
+    return () => {
+      io.disconnect()
+      video.pause()
+    }
+  }, [reduce, stopped])
+
+  const toggle = (
+    <button
+      type="button"
+      onClick={() => setStopped(playing)}
+      aria-label={playing ? v.pause : v.play}
+      className="grid h-7 w-7 place-items-center rounded-full bg-[#2A251E] text-[#D9D2C5] transition-colors hover:bg-accent hover:text-ink"
+    >
+      {playing ? <Pause className="h-3.5 w-3.5" fill="currentColor" /> : <Play className="h-3.5 w-3.5" fill="currentColor" />}
+    </button>
+  )
+
+  return (
+    <BrowserFrame url={url} action={reduce ? undefined : toggle}>
+      <video
+        ref={ref}
+        className="block aspect-[8/5] w-full bg-[#F2F4F3] object-cover"
+        src={base + v.src}
+        poster={base + v.poster}
+        aria-label={v.label}
+        muted
+        loop
+        playsInline
+        preload="none"
+        width={960}
+        height={600}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+    </BrowserFrame>
   )
 }
 
@@ -180,9 +242,7 @@ export default function Work() {
           </div>
           <ClipReveal className="w-full">
             <div>
-              <BrowserFrame url={prado.urlLabel ?? ''}>
-                <img src={rgprado} alt={work.featuredAlt} className="block w-full" loading="lazy" width={1283} height={680} />
-              </BrowserFrame>
+              <SiteVideo url={prado.urlLabel ?? ''} />
             </div>
           </ClipReveal>
         </Reveal>

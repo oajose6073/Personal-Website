@@ -282,7 +282,14 @@ export const work = {
   marqueeLabel: 'Who I build for',
   builtWith: 'Built with',
   alsoBuilt: 'Also built',
-  featuredAlt: 'The RG Prado Appliance Service homepage',
+  // Scroll recording of the featured site (made by scripts/record-site.mjs). Paths are inside public/.
+  featuredVideo: {
+    src: 'work/rgprado.mp4',
+    poster: 'work/rgprado.jpg',
+    label: 'Video scrolling through the RG Prado Appliance Service homepage',
+    pause: 'Pause video',
+    play: 'Play video',
+  },
   graceplaceAlt: 'The GracePlace Winnipeg homepage',
   // Illustration of the GracePlace Words app (not a screenshot).
   appMock: {
