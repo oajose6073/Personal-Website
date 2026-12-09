@@ -54,7 +54,9 @@ function PhoneMock() {
   const reduce = useReducedMotion()
   const p = hero.samplePhone
   return (
+    // Described by the laptop image's alt text, so screen readers skip the sample text.
     <motion.div
+      aria-hidden
       className="w-[clamp(118px,13vw,150px)] rounded-[26px] bg-device p-1.5 shadow-phone"
       animate={reduce ? undefined : { y: [0, -12, 0], rotate: [-1.5, 0, -1.5] }}
       transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -202,7 +204,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <p className="mt-10 text-[13px] text-muted-3">{hero.caption}</p>
     </section>
   )
 }

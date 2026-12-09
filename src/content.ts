@@ -260,8 +260,7 @@ export const hero = {
   liveLabel: 'Live',
   // The address shown in the laptop's URL bar, and the site in its screenshot.
   laptopUrl: 'rgpradoappliance.ca',
-  laptopAlt: 'The RG Prado Appliance Service homepage, built by Olamilekan',
-  caption: 'Laptop: rgpradoappliance.ca, built by me. Phone and notifications: an example of what your site can do.',
+  laptopAlt: 'A laptop showing rgpradoappliance.ca, a site built by me, and a phone showing an example of a small business site',
   chips: [
     { title: 'New quote request', sub: 'Sent from your website' },
     { title: 'Google Business Profile', sub: 'Set up and on the map' },
@@ -269,8 +268,8 @@ export const hero = {
   ],
   // Illustration of an example client site inside the phone mockup.
   samplePhone: {
-    business: 'Sample Plumbing Co.',
-    tagline: 'Drains, water heaters and repairs',
+    business: 'Your Business',
+    tagline: 'Your services, one tap away',
     call: 'Call now',
     services: ['Drain cleaning', 'Water heaters', 'Leak repair'],
     form: 'Request a quote',
