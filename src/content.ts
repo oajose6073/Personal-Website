@@ -253,8 +253,7 @@ export const hero = {
     { text: 'you do.', accent: 'ink' },
   ] as { text: string; accent?: 'orange' | 'ink' }[],
   lead: 'I design and build fast, modern websites for Winnipeg trades and small businesses. You see a free preview of your homepage before you spend a dollar.',
-  primaryCta: 'Get your free preview',
-  secondaryCta: 'See my work',
+  primaryCta: 'See my work',
   orText: 'Or text',
   liveLabel: 'Live',
   // The address shown in the laptop's URL bar, and the site in its screenshot.
