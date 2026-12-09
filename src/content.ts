@@ -40,8 +40,8 @@ export const credentials: { title: string; body: string; link?: { label: string;
 ]
 
 export const trades = [
-  'Electricians', 'Plumbers', 'Painters', 'Renovators', 'Cleaners', 'Towing',
-  'Movers', 'Appliance repair', 'Churches', 'Drywall', 'Flooring', 'Landscaping',
+  'Electricians', 'Salons', 'Plumbers', 'Cafés', 'Painters', 'Barbers', 'Cleaners', 'Restaurants',
+  'Towing', 'Daycares', 'Movers', 'Photographers', 'Appliance repair', 'Churches', 'Landscaping', 'Fitness trainers',
 ]
 
 export type Project = {
@@ -205,7 +205,7 @@ export const sections = {
     eyebrow: 'About me',
     title: 'Trained in the trades.',
     accent: 'Building for them now.',
-    intro: `I'm ${contact.name}, a web developer in ${contact.city}. I build websites for Winnipeg trades and small businesses.`,
+    intro: `I'm ${contact.name}, a web developer in ${contact.city}. I design and build fast, modern websites for Winnipeg small businesses, especially the trades.`,
   },
   why: {
     n: '03',
@@ -254,14 +254,13 @@ export const hero = {
     { text: 'the work', accent: 'orange' },
     { text: 'you do.', accent: 'ink' },
   ] as { text: string; accent?: 'orange' | 'ink' }[],
-  lead: 'I design and build fast, modern websites for Winnipeg trades and small businesses. You see a free preview of your homepage before you spend a dollar.',
-  primaryCta: 'See my work',
-  orText: 'Or text',
+  lead: 'I design and build fast, modern websites for Winnipeg small businesses, especially the trades. You see a free preview of your homepage before you spend a dollar.',
+  primaryCta: 'Get your free preview',
+  secondaryCta: 'See my work',
   liveLabel: 'Live',
   // The address shown in the laptop's URL bar, and the site in its screenshot.
   laptopUrl: 'rgpradoappliance.ca',
-  laptopAlt: 'The RG Prado Appliance Service homepage, built by Olamilekan',
-  caption: 'Laptop: rgpradoappliance.ca, built by me. Phone and notifications: an example of what your site can do.',
+  laptopAlt: 'A laptop showing rgpradoappliance.ca, a site built by me, and a phone showing an example of a small business site',
   chips: [
     { title: 'New quote request', sub: 'Sent from your website' },
     { title: 'Google Business Profile', sub: 'Set up and on the map' },
@@ -269,10 +268,10 @@ export const hero = {
   ],
   // Illustration of an example client site inside the phone mockup.
   samplePhone: {
-    business: 'Sample Plumbing Co.',
-    tagline: 'Drains, water heaters and repairs',
+    business: 'Your Business',
+    tagline: 'Your services, one tap away',
     call: 'Call now',
-    services: ['Drain cleaning', 'Water heaters', 'Leak repair'],
+    services: ['Our services', 'Photos of our work', 'Reviews'],
     form: 'Request a quote',
     send: 'Send',
   },
