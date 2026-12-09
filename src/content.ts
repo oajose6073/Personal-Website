@@ -30,7 +30,7 @@ export const credentials: { title: string; body: string; link?: { label: string;
   },
   {
     title: 'Shipped for real clients',
-    body: 'GracePlace Winnipeg, GracePlace Words and RG Prado Appliance Service, all live on the web.',
+    body: 'RG Prado Appliance Service, GracePlace Winnipeg and GracePlace Words, all live on the web.',
     link: { label: 'See the work', href: '#work' },
   },
   {
@@ -49,6 +49,9 @@ export type Project = {
   kind: string
   badge?: string
   summary: string
+  // Shorter versions for the smaller "Also built" cards.
+  shortSummary?: string
+  shortStack?: string[]
   features: string[]
   stack: string[]
   url?: string
@@ -56,26 +59,8 @@ export type Project = {
   note?: string
 }
 
+// The first project is the large featured case study; the rest are the smaller cards.
 export const projects: Project[] = [
-  {
-    name: 'GracePlace Winnipeg',
-    kind: 'Church website',
-    summary:
-      'A multi-page church website with a slideshow home page, a ride request form, a giving page, and sermons pulled in with the YouTube Data API.',
-    features: ['Slideshow home page', 'Ride request form', 'Giving page', 'Sermons from YouTube', 'Ask a question form', 'Light and dark mode'],
-    stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Actions', 'YouTube Data API'],
-    url: 'https://graceplacewpg.ca/',
-    urlLabel: 'graceplacewpg.ca',
-  },
-  {
-    name: 'GracePlace Words',
-    kind: 'Members-only app',
-    summary:
-      "A members-only app that records and transcribes words shared at the church's hybrid meetings, with pastoral review before anything is published.",
-    features: ['Google and email sign-in', 'Editor and pastor roles', 'Review queue', 'Search by name and date'],
-    stack: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Postgres RLS', 'OpenAI', 'ffmpeg', 'Resend', 'Vercel'],
-    note: 'Invite only. The preview here is an illustration, not a screenshot.',
-  },
   {
     name: 'RG Prado Appliance Service',
     kind: 'Business website',
@@ -86,6 +71,29 @@ export const projects: Project[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'SVG', 'Formspree', 'GitHub Pages'],
     url: 'https://rgpradoappliance.ca/',
     urlLabel: 'rgpradoappliance.ca',
+  },
+  {
+    name: 'GracePlace Winnipeg',
+    kind: 'Church website',
+    summary:
+      'A multi-page church website with a slideshow home page, a ride request form, a giving page, and sermons pulled in with the YouTube Data API.',
+    shortSummary: 'A multi-page church website with sermons from YouTube, a ride request form and a giving page.',
+    shortStack: ['HTML', 'CSS', 'JavaScript', 'YouTube Data API'],
+    features: ['Slideshow home page', 'Ride request form', 'Giving page', 'Sermons from YouTube', 'Ask a question form', 'Light and dark mode'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Actions', 'YouTube Data API'],
+    url: 'https://graceplacewpg.ca/',
+    urlLabel: 'graceplacewpg.ca',
+  },
+  {
+    name: 'GracePlace Words',
+    kind: 'Members-only app',
+    summary:
+      "A members-only app that records and transcribes words shared at the church's hybrid meetings, with pastoral review before anything is published.",
+    shortSummary: 'A members-only app that records and transcribes words shared at church meetings, with review before anything is published.',
+    shortStack: ['Next.js', 'TypeScript', 'Supabase', 'OpenAI'],
+    features: ['Google and email sign-in', 'Editor and pastor roles', 'Review queue', 'Search by name and date'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Postgres RLS', 'OpenAI', 'ffmpeg', 'Resend', 'Vercel'],
+    note: 'Invite only. The preview here is an illustration, not a screenshot.',
   },
 ]
 
@@ -187,15 +195,15 @@ export const sections = {
     n: '01',
     eyebrow: 'Selected work',
     title: 'Real sites,',
-    accent: 'live right now.',
-    intro: 'A church website, a private app for the same church, and a site for a local trade. Every one of them is real, and built by me.',
+    accent: 'built\u00A0by\u00A0me.', // non-breaking spaces keep the accent on one line
+    intro: 'A site for a local appliance repair business, plus a website and a members-only app for a Winnipeg church. All built by me.',
   },
   about: {
     n: '02',
     eyebrow: 'About me',
     title: 'Trained in the trades.',
     accent: 'Building for them now.',
-    intro: `I'm ${contact.name}, a web developer in ${contact.city}. I build websites for Winnipeg trades, churches and small businesses.`,
+    intro: `I'm ${contact.name}, a web developer in ${contact.city}. I build websites for Winnipeg trades and small businesses.`,
   },
   why: {
     n: '03',
@@ -246,13 +254,15 @@ export const hero = {
     { text: 'the work', accent: 'orange' },
     { text: 'you do.', accent: 'ink' },
   ] as { text: string; accent?: 'orange' | 'ink' }[],
-  lead: 'I design and build fast, modern websites for Winnipeg trades, churches and small businesses. You see a free preview of your homepage before you spend a dollar.',
+  lead: 'I design and build fast, modern websites for Winnipeg trades and small businesses. You see a free preview of your homepage before you spend a dollar.',
   primaryCta: 'Get your free preview',
   secondaryCta: 'See my work',
   orText: 'Or text',
   liveLabel: 'Live',
-  laptopAlt: 'The GracePlace Winnipeg homepage, built by Olamilekan',
-  caption: 'Laptop: graceplacewpg.ca, built by me. Phone and notifications: an example of what your site can do.',
+  // The address shown in the laptop's URL bar, and the site in its screenshot.
+  laptopUrl: 'rgpradoappliance.ca',
+  laptopAlt: 'The RG Prado Appliance Service homepage, built by Olamilekan',
+  caption: 'Laptop: rgpradoappliance.ca, built by me. Phone and notifications: an example of what your site can do.',
   chips: [
     { title: 'New quote request', sub: 'Sent from your website' },
     { title: 'Google Business Profile', sub: 'Set up and on the map' },
@@ -272,6 +282,9 @@ export const hero = {
 export const work = {
   marqueeLabel: 'Who I build for',
   builtWith: 'Built with',
+  alsoBuilt: 'Also built',
+  featuredAlt: 'The RG Prado Appliance Service homepage',
+  graceplaceAlt: 'The GracePlace Winnipeg homepage',
   // Illustration of the GracePlace Words app (not a screenshot).
   appMock: {
     brand: 'GracePlace',

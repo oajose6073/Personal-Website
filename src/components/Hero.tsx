@@ -4,7 +4,7 @@ import { Check, Mail, MapPin, Phone } from 'lucide-react'
 import { contact, hero } from '../content'
 import { EASE, SPRING, useFinePointer } from '../motion'
 import { MagneticLink } from './ui'
-import graceplace from '../assets/graceplace.jpg'
+import rgprado from '../assets/rgprado.jpg'
 
 const E = 'cubic-bezier(.16,1,.3,1)'
 
@@ -41,11 +41,11 @@ function Laptop() {
         <span className="h-[9px] w-[9px] shrink-0 rounded-full bg-panel-frame" />
         {/* Below 400px the URL sits right, next to "Live", so the phone mockup never covers it. */}
         <span className="flex min-w-0 flex-1 justify-end min-[400px]:justify-center">
-          <span className="whitespace-nowrap rounded-md bg-[#2A251E] px-2.5 py-[3px] font-mono text-[11px] text-[#A39B8D]">graceplacewpg.ca</span>
+          <span className="whitespace-nowrap rounded-md bg-[#2A251E] px-2.5 py-[3px] font-mono text-[11px] text-[#A39B8D]">{hero.laptopUrl}</span>
         </span>
         <span className="shrink-0 rounded-full bg-accent px-[9px] py-0.5 text-[11px] font-bold text-ink">{hero.liveLabel}</span>
       </div>
-      <img src={graceplace} alt={hero.laptopAlt} className="block w-full rounded-lg" width={1283} height={680} />
+      <img src={rgprado} alt={hero.laptopAlt} className="block w-full rounded-lg" width={1283} height={680} />
     </motion.div>
   )
 }
@@ -192,7 +192,7 @@ export default function Hero() {
         </div>
 
         {/* Stage: padding 40 / 56, perspective for the laptop's tilt. */}
-        <div className="relative pb-14 pt-10 [perspective:1400px] max-[399px]:pb-24 max-[359px]:pb-[190px]">
+        <div className="relative pb-14 pt-10 sm:pt-[76px] [perspective:1400px] max-[399px]:pb-24 max-[374px]:pb-[190px]">
           <div ref={layer(0)} className="relative ml-auto w-[90%] will-change-transform">
             <Laptop />
           </div>
