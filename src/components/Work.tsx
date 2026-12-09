@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { motion, useAnimationFrame, useReducedMotion } from 'framer-motion'
-import { Check, Lock, Search, Sparkle } from 'lucide-react'
+import { Lock, Search, Sparkle } from 'lucide-react'
 import { projects, sections, trades, work } from '../content'
 import { ClipReveal, EASE, Reveal, useTick } from '../motion'
 import { Badge, MagneticLink, SectionHeading } from './ui'
 import graceplace from '../assets/graceplace.jpg'
+import rgprado from '../assets/rgprado.jpg'
 
 /** 45s per loop; scroll velocity speeds it up to about 11x, easing back 140ms after scrolling stops. */
 function Marquee() {
@@ -131,84 +132,39 @@ function AppMock() {
   )
 }
 
+/** A browser window with the site's address in its bar, framing a screenshot. */
+function BrowserFrame({ url, children }: { url: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-xl bg-device p-2 shadow-mock">
+      <div className="flex items-center gap-1.5 px-1 pb-2 pt-0.5">
+        <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-panel-frame" />
+        <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-panel-frame" />
+        <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-panel-frame" />
+        <span className="ml-1 min-w-0 truncate rounded-md bg-[#2A251E] px-2.5 py-[3px] font-mono text-[11px] text-[#A39B8D]">{url}</span>
+      </div>
+      <div className="overflow-hidden rounded-md">{children}</div>
+    </div>
+  )
+}
+
+const h3Small = 'mt-4 text-[clamp(22px,2vw,26px)] font-bold leading-[1.1] tracking-[-.03em]'
+
 export default function Work() {
-  const [grace, words, prado] = projects
+  const [prado, grace, words] = projects
   return (
     <section id="work" className="pt-[clamp(64px,8vw,100px)]">
       <Marquee />
       <div className="wrap pt-[clamp(80px,10vw,130px)]">
         <SectionHeading s={sections.work} />
 
-        {/* 01 GracePlace: white card, ink image half */}
-        <Reveal as="article" className="mt-16 grid overflow-hidden rounded-3xl border border-line bg-surface [grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))]">
-          <div className="grid place-items-center bg-panel p-[clamp(20px,3.5vw,40px)]">
-            <ClipReveal className="w-full overflow-hidden rounded-[10px]">
-              <div>
-                <img
-                  src={graceplace}
-                  alt="GracePlace Winnipeg homepage"
-                  className="block w-full transition-transform duration-[1200ms] ease-out [@media(hover:hover)]:hover:scale-[1.04]"
-                  loading="lazy"
-                  width={1283}
-                  height={680}
-                />
-              </div>
-            </ClipReveal>
-          </div>
-          <div className="flex flex-col justify-center p-[clamp(28px,4vw,52px)]">
-            <Meta n={1} kind={grace.kind} tone="surface" />
-            <h3 className={h3}>{grace.name}</h3>
-            <p className="mt-3.5 text-[16.5px] leading-[1.55] text-muted">{grace.summary}</p>
-            <ul aria-label="Features" className="mt-[22px] flex flex-wrap gap-2">
-              {grace.features.map((f) => (
-                <li key={f} className="rounded-full bg-paper px-3 py-[5px] text-[13px] font-medium">
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-[22px]">
-              <BuiltWith items={grace.stack} label="text-fg" value="text-muted-3" />
-            </div>
-            <MagneticLink href={grace.url} className="pill-link mt-[26px] bg-fg text-paper hover:bg-accent hover:text-ink">
-              {grace.urlLabel} <span aria-hidden>↗</span>
-            </MagneticLink>
-          </div>
-        </Reveal>
-
-        {/* 02 GracePlace Words: ink card */}
-        <Reveal as="article" className="mt-6 grid items-center gap-x-16 gap-y-12 rounded-3xl bg-panel p-[clamp(28px,4vw,52px)] text-cream [grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))]">
-          <div>
-            <Meta n={2} kind={words.kind} tone="panel" />
-            <h3 className={h3}>{words.name}</h3>
-            <p className="mt-3.5 max-w-[34em] text-[16.5px] leading-[1.55] text-panel-muted">{words.summary}</p>
-            <ul className="mt-6 grid gap-x-5 gap-y-2.5 text-[15px] [grid-template-columns:repeat(auto-fit,minmax(200px,1fr))]">
-              {words.features.map((f) => (
-                <li key={f} className="flex gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={3} />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6">
-              <BuiltWith items={words.stack} label="text-cream" value="text-panel-mono" />
-            </div>
-          </div>
-          <div>
-            <AppMock />
-            <p className="mt-3.5 text-[13px] text-panel-mono">{words.note}</p>
-          </div>
-        </Reveal>
-
-        {/* 03 RG Prado: orange card */}
-        <Reveal as="article" className="relative mt-6 grid items-end gap-x-16 gap-y-8 rounded-3xl bg-accent p-[clamp(28px,4vw,52px)] text-ink [grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))]">
+        {/* 01 RG Prado: the featured case study, orange card with the live site in a browser window */}
+        <Reveal as="article" className="relative mt-16 grid items-center gap-x-14 gap-y-10 rounded-3xl bg-accent p-[clamp(24px,4vw,52px)] text-ink lg:grid-cols-[1fr_1.2fr]">
           {prado.badge && <Badge className="right-7 top-[-14px] px-3.5 py-[7px] text-[13px]">{prado.badge}</Badge>}
           <div>
-            <Meta n={3} kind={prado.kind} tone="accent" />
+            <Meta n={1} kind={prado.kind} tone="accent" />
             <h3 className={h3}>{prado.name}</h3>
             <p className="mt-3.5 max-w-[34em] text-[16.5px] font-medium leading-[1.55]">{prado.summary}</p>
-          </div>
-          <div className="flex flex-col">
-            <ul aria-label="Features" className="flex flex-wrap gap-2">
+            <ul aria-label="Features" className="mt-6 flex flex-wrap gap-2">
               {prado.features.map((f) => (
                 <li key={f} className="rounded-full bg-white/40 px-3 py-[5px] text-[13px] font-semibold">
                   {f}
@@ -222,7 +178,58 @@ export default function Work() {
               {prado.urlLabel} <span aria-hidden>↗</span>
             </MagneticLink>
           </div>
+          <ClipReveal className="w-full">
+            <div>
+              <BrowserFrame url={prado.urlLabel ?? ''}>
+                <img src={rgprado} alt={work.featuredAlt} className="block w-full" loading="lazy" width={1283} height={680} />
+              </BrowserFrame>
+            </div>
+          </ClipReveal>
         </Reveal>
+
+        {/* Also built: two smaller, equal cards */}
+        <p className="mt-16 font-mono text-[12px] font-medium uppercase tracking-[.14em] text-muted-3">{work.alsoBuilt}</p>
+        <div className="mt-5 grid gap-6 md:grid-cols-2">
+          {/* 02 GracePlace Winnipeg: white card */}
+          <Reveal as="article" className="flex flex-col overflow-hidden rounded-3xl border border-line bg-surface">
+            <div className="bg-panel p-[clamp(18px,2.5vw,28px)]">
+              <BrowserFrame url={grace.urlLabel ?? ''}>
+                <img src={graceplace} alt={work.graceplaceAlt} className="block w-full" loading="lazy" width={1283} height={680} />
+              </BrowserFrame>
+            </div>
+            <div className="flex flex-1 flex-col p-[clamp(24px,3vw,36px)]">
+              <Meta n={2} kind={grace.kind} tone="surface" />
+              <h3 className={h3Small}>{grace.name}</h3>
+              <p className="mt-2.5 text-[15.5px] leading-[1.55] text-muted">{grace.shortSummary ?? grace.summary}</p>
+              <div className="mt-4">
+                <BuiltWith items={grace.shortStack ?? grace.stack} label="text-fg" value="text-muted-3" />
+              </div>
+              <div className="mt-auto pt-6">
+                <MagneticLink href={grace.url} className="pill-link bg-fg text-paper hover:bg-accent hover:text-ink">
+                  {grace.urlLabel} <span aria-hidden>↗</span>
+                </MagneticLink>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* 03 GracePlace Words: ink card with the app illustration */}
+          <Reveal as="article" className="flex flex-col overflow-hidden rounded-3xl bg-panel text-cream">
+            <div className="p-[clamp(18px,2.5vw,28px)] pb-0">
+              <AppMock />
+            </div>
+            <div className="flex flex-1 flex-col p-[clamp(24px,3vw,36px)]">
+              <Meta n={3} kind={words.kind} tone="panel" />
+              <h3 className={h3Small}>{words.name}</h3>
+              <p className="mt-2.5 text-[15.5px] leading-[1.55] text-panel-muted">{words.shortSummary ?? words.summary}</p>
+              <div className="mt-4">
+                <BuiltWith items={words.shortStack ?? words.stack} label="text-cream" value="text-panel-mono" />
+              </div>
+              <p className="mt-auto flex items-start gap-2 pt-6 text-[13px] text-panel-mono">
+                <Lock aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {words.note}
+              </p>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   )
