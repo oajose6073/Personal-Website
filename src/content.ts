@@ -100,7 +100,22 @@ export const projects: Project[] = [
 export const services = [
   {
     n: '01',
-    tag: 'New website',
+    tag: 'Starter',
+    title: 'A one-page site, live in 48 hours',
+    price: { prefix: '', amount: 350, countUp: true },
+    unit: 'one time',
+    points: [
+      'Your services, photos and a call button',
+      'Quote form that sends requests to your email',
+      'Live within 48 hours of getting your photos',
+      'First year of hosting included',
+    ],
+    cta: 'Get your free preview',
+    featured: true,
+  },
+  {
+    n: '02',
+    tag: 'Full build',
     title: 'A website for your business',
     price: { prefix: 'from', amount: 600, countUp: true },
     unit: 'to build',
@@ -113,10 +128,10 @@ export const services = [
       'AI assistant add-on available',
     ],
     cta: 'Get a free preview',
-    featured: true,
+    featured: false,
   },
   {
-    n: '02',
+    n: '03',
     tag: 'Fix or refresh',
     title: 'Already have a site?',
     price: { prefix: 'from', amount: 250, countUp: false },
@@ -131,7 +146,7 @@ export const services = [
     featured: false,
   },
   {
-    n: '03',
+    n: '04',
     tag: 'Care plan',
     title: 'Hosting and changes',
     price: { amount: 35, countUp: true },
@@ -220,7 +235,7 @@ export const sections = {
     eyebrow: 'Services and pricing',
     title: 'Clear prices.',
     accent: 'No surprises.',
-    intro: 'Half up front and half when it goes live. Every build includes your first month of care.',
+    intro: 'Half up front and half when it goes live.',
   },
   faq: {
     n: '06',

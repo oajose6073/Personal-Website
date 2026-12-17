@@ -86,7 +86,8 @@ export function Services() {
   return (
     <section id="services" className="wrap section-gap">
       <SectionHeading s={sections.services} />
-      <div className="mt-14 grid items-stretch gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]">
+      {/* Four plans: one column on phones, two by two from tablets up. */}
+      <div className="mt-14 grid items-stretch gap-4 md:grid-cols-2">
         {services.map((s, i) => (
           <ServiceCard key={s.n} s={s} i={i} />
         ))}
